@@ -1,0 +1,14 @@
+name = "OeisProofs"
+version = "1.0.0"
+defaultTargets = ["A202674", "A403164"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "A202674"
+
+[[lean_lib]]
+name = "A403164"
