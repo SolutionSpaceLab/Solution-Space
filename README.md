@@ -1,4 +1,4 @@
-# Two results on OEIS A202674 and A403164 in Lean 4
+# Lean 4 proofs for OEIS A202674, A403164 and A402918
 
 Hudi He · December 2026
 
@@ -19,6 +19,16 @@ Each Lean file starts from a finite definition and proves a statement for all si
 
 The paper also gives a combinatorial refinement by the number of 3-cycles. The formalization proves the total count.
 
+## A402918 · Area of right-angle spirolaterals
+
+[Brooklyn Appling's conjectures](https://oeis.org/history/view?seq=A402918&v=11) concern the area of a lattice walk with repeated step lengths `1, …, k` and a left turn after each step. Each unit cell counts once if its center has nonzero winding. For example, at `k = 5`, 49 cells have winding one and 8 have winding two, giving 57 cells.
+
+[A402918.lean](A402918.lean) computes signed crossings of an eastward ray during the walk. Replacing consecutive turns by rectangle boundaries shows why the cells with nonzero winding form a union of rectangles. The proof counts that union separately for each allowed residue of `k` modulo four.
+
+- `A402918.count` starts the sequence at index one and sets the constant term to zero.
+- `A402918.area_formula` proves the three quadratic formulas in the original index.
+- `A402918.generating_function` proves the exact identity in the ring of formal power series over the rationals. The third difference with stride three vanishes at every positive index, so only degrees one through nine contribute to the numerator.
+
 ## Reproduce the proofs
 
 Install [elan](https://github.com/leanprover/elan) and Git. Run the following in this directory. The first two commands obtain the dependencies and their build cache.
@@ -28,21 +38,25 @@ lake update
 lake exe cache get
 lake env lean -DwarningAsError=true A202674.lean
 lake env lean -DwarningAsError=true A403164.lean
+lake env lean -DwarningAsError=true A402918.lean
 ```
 
-Alternatively, copy the two Lean files to an existing Mathlib v4.19.0 project and run the last two commands there. The final axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
+Alternatively, copy any Lean file to an existing Mathlib v4.19.0 project and run its command there. The final axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Independent finite checks
 
-Python 3.9 or later suffices. Both scripts use the standard library.
+The scripts use the Python 3.9+ standard library.
 
 ```sh
 python check_a202674.py 200
 python check_a403164.py --through 15
+python check_a402918.py --terms 600 --pointwise 46
 ```
 
 The first script uses exact Sturm counts after a Cayley transform. The second enumerates all 123-avoiders, checks the split by the number of 3-cycles and cross-checks against exhaustive enumeration of all permutations through size nine. At size fifteen it gives 6435 + 6457 + 1172 = 14064.
 
+The third script sweeps across horizontal edges of the original walk and compares the resulting cell counts with both formulas. It also checks each cell's winding independently by tracking quadrant changes in the first 46 terms.
+
 ## Sources and AI assistance
 
-The definitions follow [A202674](https://oeis.org/A202674) and [A403164](https://oeis.org/A403164), The OEIS Foundation Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Indexing and notation have been adapted for Lean. OpenAI GPT and Codex assisted in developing the arguments, writing the formal proofs and preparing the checks. Hudi He reviewed both proofs.
+The definitions follow [A202674](https://oeis.org/A202674), [A403164](https://oeis.org/A403164) and [A402918](https://oeis.org/A402918), The OEIS Foundation Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Indexing and notation have been adapted for Lean. OpenAI GPT and Codex assisted in developing the arguments, writing the formal proofs and preparing the checks. Hudi He reviewed the proofs of A202674 and A403164. OpenAI Codex generated the argument, Lean proof and numerical checks for A402918.
