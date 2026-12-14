@@ -1,4 +1,4 @@
-# Lean 4 proofs for OEIS A202674, A403164 and A402918
+# Lean 4 proofs for OEIS A202674, A403164, A402918 and A331474
 
 Hudi He · December 2026
 
@@ -29,6 +29,20 @@ The paper also gives a combinatorial refinement by the number of 3-cycles. The f
 - `A402918.area_formula` proves the three quadratic formulas in the original index.
 - `A402918.generating_function` proves the exact identity in the ring of formal power series over the rationals. The third difference with stride three vanishes at every positive index, so only degrees one through nine contribute to the numerator.
 
+## A331474 · Hankel determinants of alternating binomial sums
+
+[Paul Barry's conjecture](https://oeis.org/history/view?seq=A331474&v=9) concerns the Hankel transform of [A331473](https://oeis.org/history/view?seq=A331473&v=16). In [A331474.lean](A331474.lean), `moment` is the alternating binomial sum and `hankel n` is the determinant of the matrix of moments with both indices running from zero to $n$.
+
+$$
+\sum_{n\ge 0} H_n x^n =
+\frac{1+3x+16x^2-8x^3+36x^4-12x^5+x^6-x^7}{(1+7x^2+x^4)^2}.
+$$
+
+- `A331474.reduction` uses two changes of polynomial basis and orthogonality to reduce the determinant to three rows and three columns.
+- `A331474.fibonacci_even` and `A331474.fibonacci_odd` express the two subsequences in terms of Fibonacci numbers. `A331474.hankel_ne_zero` proves that every determinant is nonzero. By `A331474.signs`, the signs repeat in the order $+,+,-,-$ starting at $H_1$.
+- `A331474.recurrence` gives an order-eight recurrence. `A331474.generating_function` proves the displayed identity in the ring of formal power series over the rationals.
+- `A331474.minimal_recurrence` proves that every homogeneous linear recurrence with constant rational coefficients has order at least eight, even if it only holds from some index onward.
+
 ## Reproduce the proofs
 
 Install [elan](https://github.com/leanprover/elan) and Git. Run the following in this directory. The first two commands obtain the dependencies and their build cache.
@@ -39,6 +53,7 @@ lake exe cache get
 lake env lean -DwarningAsError=true A202674.lean
 lake env lean -DwarningAsError=true A403164.lean
 lake env lean -DwarningAsError=true A402918.lean
+lake env lean -DwarningAsError=true A331474.lean
 ```
 
 Alternatively, copy any Lean file to an existing Mathlib v4.19.0 project and run its command there. The final axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
@@ -51,12 +66,15 @@ The scripts use the Python 3.9+ standard library.
 python check_a202674.py 200
 python check_a403164.py --through 15
 python check_a402918.py --terms 600 --pointwise 46
+python check_a331474.py 128
 ```
 
 The first script uses exact Sturm counts after a Cayley transform. The second enumerates all 123-avoiders, checks the split by the number of 3-cycles and cross-checks against exhaustive enumeration of all permutations through size nine. At size fifteen it gives 6435 + 6457 + 1172 = 14064.
 
 The third script sweeps across horizontal edges of the original walk and compares the resulting cell counts with both formulas. It also checks each cell's winding independently by tracking quadrant changes in the first 46 terms.
 
+The fourth script computes each Hankel determinant independently by fraction-free elimination. It compares the results through index 128 with the coefficients of the proposed generating function and also checks the published OEIS terms.
+
 ## Sources and AI assistance
 
-The definitions follow [A202674](https://oeis.org/A202674), [A403164](https://oeis.org/A403164) and [A402918](https://oeis.org/A402918), The OEIS Foundation Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Indexing and notation have been adapted for Lean. OpenAI GPT and Codex assisted in developing the arguments, writing the formal proofs and preparing the checks. Hudi He reviewed the proofs of A202674 and A403164. OpenAI Codex generated the argument, Lean proof and numerical checks for A402918.
+The definitions follow [A202674](https://oeis.org/A202674), [A403164](https://oeis.org/A403164), [A402918](https://oeis.org/A402918), [A331473](https://oeis.org/A331473) and [A331474](https://oeis.org/A331474), The OEIS Foundation Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Indexing and notation have been adapted for Lean. OpenAI GPT and Codex assisted in developing the arguments, writing the formal proofs and preparing the checks. Hudi He reviewed the proofs of A202674 and A403164. OpenAI Codex generated the arguments, Lean proofs and numerical checks for A402918 and A331474.
