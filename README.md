@@ -1,4 +1,6 @@
-# Lean 4 proofs for OEIS A202674, A403164, A402918, A331474 and A403325
+# Solution Space
+
+Lean 4 proofs for OEIS A202674, A403164, A402918, A331474 and A403325
 
 Hudi He · December 2026
 
@@ -110,6 +112,14 @@ The first script uses exact Sturm counts after a Cayley transform. The second en
 The third script sweeps across horizontal edges of the original walk and compares the resulting cell counts with both formulas. It also checks each cell's winding independently by tracking quadrant changes in the first 46 terms.
 
 The fourth script computes each Hankel determinant independently by fraction-free elimination. It compares the results through index 128 with the coefficients of the proposed generating function and also checks the published OEIS terms.
+
+## Licenses
+
+Copyright © 2026 Hudi He.
+
+- Original Lean proofs and Python verification scripts are available under the [MIT License](LICENSE-CODE).
+- Papers, LaTeX sources, proof explanations and research notes, including this README and [the A403325 notes](A403325.md), are licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).
+- Adapted OEIS definitions and data retain their [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) terms and the attributions below.
 
 ## Sources and AI assistance
 
