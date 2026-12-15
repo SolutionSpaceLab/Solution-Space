@@ -1,6 +1,6 @@
 name = "OeisProofs"
 version = "1.0.0"
-defaultTargets = ["A202674", "A403164", "A402918", "A331474", "A403325"]
+defaultTargets = ["A202674", "A403164", "A402918", "A331474", "A403325", "A403329"]
 
 [[require]]
 name = "mathlib"
@@ -25,3 +25,7 @@ roots = [
   "A403325", "A403325Gap", "A403325ClassCert", "A403325Classes",
   "A403325Asymptotics", "A403325Fixed"
 ]
+
+[[lean_lib]]
+name = "A403329"
+roots = ["A403329", "A403329Coverage", "A403329Ratios", "A403329LastGap"]

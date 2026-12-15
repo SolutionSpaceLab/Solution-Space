@@ -1,0 +1,982 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Copyright (c) 2026 Hudi He. See the licensing statement at the end of the paper.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{152D43}
+\definecolor{refblue}{HTML}{145E72}
+\definecolor{slate}{HTML}{465E6C}
+\hypersetup{
+  pdftitle={The last missing value above the minimum permanent of a Hessenberg-Toeplitz matrix with permuted entries},
+  pdfauthor={Hudi He},
+  pdfsubject={Combinatorial matrix theory and OEIS A403329},
+  pdfkeywords={Hessenberg-Toeplitz matrices, permanents, multiplicities, permutations, Lean 4, A403329},
+  linkcolor=refblue,citecolor=refblue,urlcolor=refblue
+}
+\setlength{\textwidth}{456pt}
+\setlength{\oddsidemargin}{-1.52pt}
+\setlength{\evensidemargin}{-1.52pt}
+\setlength{\textheight}{711pt}
+\setlength{\topmargin}{-45pt}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{29pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\arraycolsep}{4.7pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\small\color{slate}\textsc{Hudi He}\hfil
+    Missing values above the minimum permanent}\vskip4pt\color{slate!45}\hrule height .35pt}}%
+  \def\@oddfoot{\hfil\small\color{slate}\thepage\hfil}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.7ex plus -.5ex minus -.2ex}%
+ {1.3ex plus .2ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.2ex plus -.4ex minus -.2ex}%
+ {1ex plus .2ex}{\normalsize\bfseries\color{ink}}}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\F}{14\,265\,645}
+\newcommand{\G}{14\,265\,644}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\per}{per}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\fontsize{16}{20}\selectfont\bfseries
+The last missing value above the minimum permanent\\
+of a Hessenberg--Toeplitz matrix with permuted entries\par}
+\vspace{10pt}
+{\large Hudi He\par}
+\vspace{3pt}
+{\small\color{slate}15 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Assign \(1,\ldots,n+1\) in any order to the subdiagonal and first row
+of an upper Hessenberg--Toeplitz matrix. Subtract the minimum permanent
+from every permanent at order \(n\). We prove that the multiplicity of
+each fixed difference eventually stabilizes. Exactly \(460\,276\)
+nonnegative integers have stable multiplicity zero. The largest of them,
+\(\G\), occurs three times at order \(24\) and disappears at order \(25\).
+For every \(n\ge9\) the first tie occurs at the 24th distinct value,
+with difference \(236\). A convolution inequality confines small
+differences to permutations of a short suffix, and a boundary correction
+gives the sharp stabilization order. We prove that every difference above \(\G\)
+eventually occurs by verifying a finite family of invariant intervals.
+A second interval certificate gives a power lower bound on individual
+multiplicities. We also estimate the cumulative multiplicity up to a
+constant factor and show that the peak divided by the average grows
+at least as fast as \(\log\log x\) for differences up to \(x\).
+\end{abstract}
+
+\section{The stable spectrum}\label{sec:intro}
+For each \(n\ge2\), consider the matrices
+\[
+ H_n(b;a_1,\ldots,a_n)=
+ \begin{pmatrix}
+ a_1&a_2&a_3&\cdots&a_n\\
+ b&a_1&a_2&\cdots&a_{n-1}\\
+ 0&b&a_1&\cdots&a_{n-2}\\
+ \vdots&\ddots&\ddots&\ddots&\vdots\\
+ 0&\cdots&0&b&a_1
+ \end{pmatrix},
+ \qquad (b,a_1,\ldots,a_n)\in S_{n+1}.
+\]
+Here a permutation is written as a list of labels. Let \(M_n\) be the
+least permanent in this family. For each integer \(d\ge0\), set
+\[
+ \mu_n(d)=\#\{(b,a_1,\ldots,a_n)\in S_{n+1}:
+                         \per H_n(b;a_1,\ldots,a_n)=M_n+d\}.
+\]
+For example, \(M_9=38\,048\). There are 23 distinct permanents below
+\(38\,284\), each attained once, and two assignments give \(38\,284\).
+We ask how this ordered list, including all its multiplicities, changes
+when the dimension grows.
+
+Spezia introduced the minimum problem in OEIS A403329, where Sik
+proposed the recurrence for the minimum~\cite{oeis}. It agrees from
+order 2 onward with A003480~\cite{weighted}. For early numerical work
+see also~\cite{mcbratney}. Public proofs of
+the minimum formula include~\cite{franco,moist,puckett}.
+The argument of~\cite{moist} also establishes uniqueness at orders
+\(n\ge3\) and gives the next distinct value \(M_n+3\).
+We use its convolution comparison, together with a quantitative bound
+in terms of the first changed position. Related questions for the
+largest permanents and the largest signed determinants were studied
+in~\cite{bunel,det}. In particular, Bunel Horriere's polynomial for a
+suffix at the maximum specializes to our statistic at the minimum
+(Section~\ref{sec:suffix}). Distinct polynomials can agree at that
+specialization, making multiplicities essential. The volume argument
+for the cumulative count in Section~\ref{sec:asym} has a dyadic
+precedent in~\cite{alycia}.
+
+\begin{theorem}[Last missing difference]\label{thm:main}
+For every fixed \(d\in\Z_{\ge0}\), the sequence \(\mu_n(d)\) is
+eventually constant. Its stable value \(\mu(d)\) satisfies
+\[
+ \#\{d\ge0:\mu(d)=0\}=460\,276,\qquad
+ \max\{d\ge0:\mu(d)=0\}=\G.
+\]
+Write \(G=\G\) and \(F=G+1\). Then \(\mu_{24}(G)=3\),
+\(\mu_n(G)=0\) for \(n\ge25\), and \(\mu(F)=23\).
+\end{theorem}
+
+The proof has two parts. First, every bounded initial segment is
+exactly a finite weighted permutation problem, with an explicit
+dimension threshold. Second, an integer calculation verifies an
+interval invariant that propagates to all larger lengths. The finite
+checks and their roles in the induction are specified in
+Sections~\ref{sec:seeds}--\ref{sec:interval}.
+In particular, if \(d_r\) is the \(r\)th distinct stable difference,
+starting with \(d_1=0\), then
+\begin{equation}\label{eq:rank}
+ d_r=r+460\,275\qquad(r\ge13\,805\,370).
+\end{equation}
+We subsequently show that \(\mu(d)\) tends to infinity and estimate
+the total and maximum multiplicities up to a given difference.
+
+\section{A bound from the first changed position}\label{sec:bound}
+
+For a fixed assignment let \(P_j\) be the permanent of its leading
+\(j\times j\) block. If the top row uses column \(i\), the first
+\(i-1\) columns must use the subdiagonal in order. Thus
+\[
+ P_0=1,\qquad P_j=\sum_{i=1}^j u_iP_{j-i},\qquad u_i=b^{i-1}a_i.
+\]
+Use \(m_j\) for the same recurrence with \(v_i=i+1\) in place of \(u_i\),
+corresponding to \(b=1\) and the increasing first row. Then
+\[
+ m(z)=\sum_{j\ge0}m_jz^j=\frac{(1-z)^2}{1-4z+2z^2},\qquad
+ (m_0,m_1,m_2)=(1,2,7),
+\]
+and \(m_j=4m_{j-1}-2m_{j-2}\) for \(j\ge3\).
+In particular \(M_n=m_n\) for \(n\ge2\) by~\cite{moist,franco}.
+We use \(m_1=2\) even though \(M_1=1\) under the convention in~\cite{oeis}.
+
+Let \(T_j=\sum_{r=0}^j P_r m_{j-r}\),
+\(W_j=\sum_{r=0}^j m_r m_{j-r}\), and \(\Delta_j=W_j-W_{j-1}\)
+for \(j\ge1\). Coefficients with negative subscripts are zero.
+Multiplying the difference of the two reciprocal generating functions
+by their denominators gives, with \(S_i=\sum_{r=1}^i(u_r-v_r)\),
+\begin{equation}\label{eq:diff}
+ P_j-m_j
+ =\sum_{i=1}^j (u_i-v_i)T_{j-i}
+ =\sum_{i=1}^j S_i(T_{j-i}-T_{j-i-1}).
+\end{equation}
+Indeed, writing \(U=\sum_{i=1}^n u_i z^i\), \(V=\sum_{i\ge1}v_i z^i\),
+one has \(P-m=(U-V)Pm\) through degree \(n\).
+The second equality is summation by parts.
+
+\begin{lemma}\label{lem:change}
+If \(b=1\), then \(P_j\ge m_j\) for all \(0\le j\le n\), and
+\begin{equation}\label{eq:change}
+ P_n-m_n\ \ge\ \sum_{i=1}^{n-1}S_i\Delta_{n-i}.
+\end{equation}
+In particular the first departure \(a_t\ne t+1\) costs at least
+\(\Delta_{n-t}\).
+\end{lemma}
+\begin{proof}
+The first \(i\) labels sum to at least \(2+\cdots+(i+1)\), so \(S_i\ge0\).
+Also \(T_s-T_{s-1}=\sum_{r=0}^sP_r(m_{s-r}-m_{s-r-1})\ge0\).
+Consequently~\eqref{eq:diff} gives the leading-block inequalities.
+Putting them back into this last convolution gives
+\(T_s-T_{s-1}\ge W_s-W_{s-1}\). Now \(S_n=0\), and \(S_t\ge1\)
+at a first departure.
+\end{proof}
+
+The recurrence gives \(m_{j+1}\ge2m_j\), with
+\(3m_j\le m_{j+1}\le4m_j\) for \(j\ge1\).
+Thus \(W_{j+1}>2W_j\) and the \(\Delta_j\) increase strictly.
+\[
+\begin{array}{c|rrrrrrrr}
+ j&0&1&2&3&4&5&6&7\\ \hline
+ W_j&1&4&18&76&309&1\,224&4\,756&18\,208\\
+ \Delta_j&&3&14&58&233&915&3\,532&13\,452
+\end{array}
+\]
+
+\begin{lemma}\label{lem:other}
+If \(n\ge4\), \(h=\lfloor(n+1)/2\rfloor\), and \(b>1\), then
+\(P_n-m_n>W_h\).
+\end{lemma}
+\begin{proof}
+We use the exchanges and weight comparisons of~\cite{moist} to
+obtain a uniform lower bound in terms of \(W_h\).
+If \(b=2\) and \(a_1\ge3\), exchange \(b\) with the label 1. At the old
+position \(i\ge2\) of that label, \(2^{i-1}\ge2\), and no other block
+weight increases. The new row still starts with a label at least 3.
+Lemma~\ref{lem:change} gives a cost at least
+\(\Delta_{n-1}>W_{n-2}\ge W_h\).
+
+If \(b\ge3\) and \(a_1\ge2\), then \(u_i\ge v_i\) for each \(i\),
+since \(3^{i-1}\ge i+1\) for \(i\ge2\). At \(i=3\) the surplus is
+at least 5. Hence \(P_j\ge m_j\) by the recurrence, and the first sum
+in~\eqref{eq:diff} gives a cost of at least \(5W_{n-3}\). This exceeds
+\(W_h\) for \(n=4,5\) by the table, and \(n-3\ge h\) for \(n\ge6\).
+
+Finally let \(a_1=1\). For \(i\ge2\) we have \(u_i\ge3\cdot2^{i-1}\),
+using \(a_i\ge3\) when \(b=2\), and \(a_i\ge2\) otherwise.
+Following the comparison in~\cite[Step A2]{franco}, use these lower
+weights to obtain a sequence \(c\) with generating function
+\((1-2z)/(1-3z-4z^2)\). It starts \(1,1,7,25,103,409\).
+For \(j\ge4\), \(m_j\le3m_{j-1}+2m_{j-2}\). Consequently
+\[
+ c_j-m_j\ge3(c_{j-1}-m_{j-1})+4(c_{j-2}-m_{j-2})+2m_{j-2}
+          \ge2m_{j-2}
+\]
+by induction from \(j=2,3\). For \(n=4,5,6\) the respective
+differences \(21,129,683\) exceed \(W_h\).
+For \(h\ge4\),
+\[
+ 2m_{n-2}\ge2\cdot3^{h-3}m_h>(h+1)m_h\ge W_h.
+\]
+For the last inequality, concatenating compositions of \(i\) and
+\(h-i\) preserves the product of the part weights and gives an
+injection into compositions of \(h\). Thus \(m_i m_{h-i}\le m_h\).
+\end{proof}
+
+\section{Stabilization and the first tie}\label{sec:suffix}
+For \(2\le k\le n\), keep \(b=1\) and the first \(n-k\) entries of the increasing row,
+and put \(a_{n-k+i}=n-k+1+\pi(i)\) for \(1\le i\le k\), with \(\pi\in S_k\).
+Define the linear statistic and its support by
+\[
+ D_k(\pi)=\sum_{i=1}^k(\pi(i)-i)W_{k-i},
+ \qquad \D_k=\{D_k(\pi):\pi\in S_k\}.
+\]
+To compare with~\cite[Section 3]{bunel}, let
+\[
+ q(X,z)=\frac{(1-X)^2}{1-(3-z)X+2X^2},\quad
+ h_j(z)=[X^j]q(X,z)^2,\quad
+ C_\sigma(z)=\sum_{j=0}^{k-1}(j+1-\sigma_{k-j})h_j(z).
+\]
+With \(\bar\pi_i=k+1-\pi(i)\), we have
+\(q(X,-1)=m(X)\), \(h_j(-1)=W_j\) and \(D_k(\pi)=C_{\bar\pi}(-1)\).
+This is a formal specialization of the maximum-end loss polynomial,
+which there is evaluated at \(z=1/(n+1)\). We derive the identity for
+actual permanents at the minimum end, including its boundary term.
+
+For \(n\ge2k-1\), the first \(k-1\) leading permanents agree with \(m\),
+so \eqref{eq:diff} gives \(P_n-m_n=D_k(\pi)\). At \(n=2k-2\) the
+only affected convolution factor is \(T_{k-1}\). Its increment is
+\(P_{k-1}-m_{k-1}=\pi(1)-1\), giving the exact boundary correction
+\begin{equation}\label{eq:edge}
+ P_n-m_n=D_k(\pi)+(\pi(1)-1)^2 \qquad(n=2k-2).
+\end{equation}
+
+\begin{theorem}[Sharp stabilization]\label{thm:tail}
+For \(k\ge3,\ n\ge2k-1\) and integers \(0\le d<\Delta_k\),
+\[
+ \mu_n(d)=\#\{\pi\in S_k:D_k(\pi)=d\}.
+\]
+For every \(x\) with \(\Delta_{k-1}\le x<\Delta_k\), the least order
+from which all the multiplicities for \(0\le d\le x\) have stabilized
+is \(2k-1\).
+\end{theorem}
+\begin{proof}
+Here \(h\ge k\), so Lemma~\ref{lem:other} excludes every \(b>1\).
+By Lemma~\ref{lem:change}, changing any entry before the suffix
+costs at least \(\Delta_k\). The remaining rows correspond bijectively
+to suffix permutations. In particular the right side counts all
+assignments, including ties.
+
+At order \(2k-2\), the same two lemmas exclude other assignments at
+\(d=\Delta_{k-1}\), since now \(h=k-1\) and \(W_{k-1}>\Delta_{k-1}\).
+Summation by parts gives
+\begin{equation}\label{eq:linear}
+ D_k(\pi)=\sum_{i=1}^{k-1}\Delta_{k-i}\sum_{r=1}^i(\pi(r)-r).
+\end{equation}
+Every inner sum is nonnegative. Among permutations with \(\pi(1)>1\)
+the least value is \(\Delta_{k-1}\), attained only by
+\((2,1,3,\ldots,k)\), since all later inner sums must vanish.
+The correction in~\eqref{eq:edge} moves this one witness up by 1 and
+leaves all permutations with \(\pi(1)=1\) unchanged. In particular
+\(\mu_{2k-2}(\Delta_{k-1})=\mu_{2k-1}(\Delta_{k-1})-1\).
+\end{proof}
+
+The embedding \(\pi\mapsto(1,\pi(1)+1,\ldots,\pi(k)+1)\) preserves
+\(D_k\). By \eqref{eq:linear}, the least cost among words outside its image
+is \(\Delta_k\). Since \(\D_k\) contains \(0,\Delta_1,\ldots,\Delta_{k-1}\),
+every fixed rank stabilizes, with its multiplicity. Below 14 only the
+last two entries need be varied for \(n\ge4\).
+Write \(\mu(d)\) for the resulting stable multiplicity.
+
+In particular, if \(d_r\ge14\), the first \(r\) pairs of distinct
+differences and multiplicities stabilize together at exactly the
+threshold for \(x=d_r\). Indeed, such a list determines all the counts
+through \(d_r\), and conversely.
+
+The set of differences can stabilize earlier than the multiplicities.
+For example, \(D_5(42315)=915=\Delta_5\). Thus 915 occurs from
+order 9 on, by the linear formula. All smaller differences are stable
+by then. But the multiplicities through 915 stabilize only at order 11,
+by the theorem with \(k=6\).
+
+\begin{corollary}\label{cor:tie}
+For every \(n\ge9\), the first 23 distinct permanents occur once each.
+The 24th is \(M_n+236\) and occurs exactly twice. The threshold 9 is sharp.
+\end{corollary}
+\begin{proof}
+Take \(k=5\). If the suffix begins with 1, the remaining four relative
+ranks have weights \(76,18,4,1\). Grouping their \(4!\) permutations
+by the first relative rank gives
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+First rank & \multicolumn{6}{c}{Differences in increasing order}\\
+\midrule
+1&0&3&14&20&31&34\\
+2&58&61&86&95&103&109\\
+3&130&136&144&153&178&181\\
+4&205&208&219&225&236&239\\
+\bottomrule
+\end{tabular}
+\end{center}
+A first suffix label at least 3 costs at least \(2\Delta_4=466\).
+A first label 2 contributes 233 in~\eqref{eq:linear}. To stay at or
+below 236 the second and third inner sums must vanish, leaving
+\(21345\) and \(21354\) with costs 233 and 236. As \(\Delta_5=915\),
+the table and these two words exhaust the possibilities through 236.
+The four-letter word \(4312\) gives 236 and embeds as \(15423\).
+The other tied word is \(21354\). At order 8 the lemmas
+still exclude assignments outside the suffix through 236. By
+\eqref{eq:edge} the costs of \(21345,21354\) become 234 and 237,
+leaving a unique witness at 236.
+\end{proof}
+
+\section{Computing the initial intervals}\label{sec:seeds}
+For ordered labels \(V=\{v_0<\cdots<v_{q-1}\}\subset\Z\), score a
+permutation \(y\) by \(\sum_{i=0}^{q-1}y_iW_{q-1-i}\). Write \(L(V)\)
+for all scores minus the least score, attained in increasing order.
+Taking \(v_j\) first and sorting the rest raises the minimum by
+\[
+ s_j=\sum_{i=1}^j(v_i-v_{i-1})(W_{q-1}-W_{q-1-i}),
+\]
+as follows by subtracting the scores for consecutive choices of \(j\).
+Consequently
+\begin{equation}\label{eq:subset}
+ L(\varnothing)=\{0\},\qquad
+ L(V)=\bigcup_{j=0}^{q-1}\left(s_j+L(V\setminus\{v_j\})\right).
+\end{equation}
+The reverse order gives the largest score. A bit at position \(d\)
+records membership in \(L(V)\), so \eqref{eq:subset} takes just shifts
+and bitwise unions. For multiplicities, sum the counts over the disjoint
+choices of first label. To count at a single target, discard a subproblem
+when its target lies outside the range of its two sorted scores.
+For~\eqref{eq:edge}, increase the initial upper cut by \((k-1)^2\).
+Subtract the first-label correction before recursing.
+
+\subsection{The standard set of thirteen labels}
+Taking \(V=\{0,\ldots,12\}\) gives \(L(V)=\D_{13}\).
+The following are exact finite checks by~\eqref{eq:subset}.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value\\
+\midrule
+\(W_{12}, W_{13}\)&\(13\,016\,976,\quad47\,563\,136\)\\
+\(\Delta_{13}\)&\(34\,546\,160\)\\
+\(\max\D_{13}\)&\(201\,188\,352\)\\
+Present below \(\Delta_{13}\)&\(34\,085\,884\)\\
+Missing below \(\Delta_{13}\)&\(460\,276\)\\
+Consecutive run with both neighbours absent&\([\F,186\,922\,707]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \(G=F-1\) is absent for all \(n\ge25\) by Theorem~\ref{thm:tail}.
+At order 24, the three bounds in the proof of Lemma~\ref{lem:other}
+are \(\Delta_{23},5W_{21},2m_{22}\), all greater than \(G\).
+Lemma~\ref{lem:change} excludes earlier departures. For the final
+13 labels use~\eqref{eq:edge}. First label 1 gives zero solutions,
+label 2 gives three for the linear target \(G-1\), and a larger label
+already costs at least \(2\Delta_{12}>G\).
+The three witnesses, written as relative ranks, are
+\[
+ \begin{array}{*{13}{r}}
+ 2&1&6&11&7&5&4&9&10&8&13&12&3\\
+ 2&1&7&8&3&10&5&4&11&12&9&13&6\\
+ 2&1&8&4&3&13&7&11&12&10&9&6&5
+ \end{array}
+\]
+Prefixing \(2,\ldots,12\) to each word with 12 added to its entries
+and taking \(b=1\) gives permanent \(3\,799\,213\,684\,012\).
+For the stable target \(F\), the same count without the quadratic
+correction gives \(23\).
+
+\subsection{The auxiliary label sets}
+For the induction the reference score must use the same positions for
+every alphabet. Define
+\[
+ E(V)=L(V)+\sum_{i=0}^{q-1}(v_i-i)W_{q-1-i}.
+\]
+For each three-element subset \(B\) of \(\{-4,-3,\ldots,2\}\),
+use \(V=B\cup\{3,\ldots,12\}\). The standard triple \(\{0,1,2\}\)
+was handled above. For all 34 others, the bit sets verify
+\begin{equation}\label{eq:seeds}
+ [54\,000\,000,177\,000\,000]\cap\Z\ \subseteq E(V).
+\end{equation}
+Negative labels here are offsets from a moving position. They allow
+a permutation to postpone some small entries during the induction.
+
+\section{A finite certificate for infinite coverage}\label{sec:interval}
+
+We prove the following uniform version of eventual representability.
+The coefficient 5 leaves some slack in the certificate.
+\begin{theorem}[Coverage]\label{thm:coverage}
+For every \(k\ge13\),
+\begin{equation}\label{eq:coverage}
+ [F,F+5W_{k-1}]\cap\Z\subseteq\D_k.
+\end{equation}
+\end{theorem}
+
+\subsection{States and transitions}
+A state \(S\) is an eight-element subset of \(\{-8,\ldots,7\}\).
+There are \(\binom{16}{8}=12\,870\) states. At length \(k\ge13\) put
+\[
+ V_k(S)=S\cup\{8,\ldots,k-1\},\qquad E_k(S)=E(V_k(S)).
+\]
+The standard state \(S_*=\{0,\ldots,7\}\) has \(E_k(S_*)=\D_k\).
+At length \(k\ge14\) choose a first label \(a\in S\cup\{8\}\).
+If \(-8\in S\), require \(a=-8\). The child state is
+\[
+ S_a=\{v-1:v\in(S\cup\{8\})\setminus\{a\}\}.
+\]
+This rule keeps all eight offsets in the allowed range. Reducing
+the remaining labels and their position numbers by one preserves
+each remaining contribution. Therefore
+\begin{equation}\label{eq:edges}
+ E_k(S)\supseteq
+ \bigcup_{a\ \mathrm{allowed}}\left(aW_{k-1}+E_{k-1}(S_a)\right).
+\end{equation}
+Every child witness lifts to a parent witness by adding one to its labels
+and prepending \(a\). The sets of permutations produced by distinct first
+labels are disjoint, although the corresponding sets of scores can overlap.
+
+\subsection{Bounding the ratios}
+Let \(R_j=W_j/W_{j-1}\), \(A_j=m_j/m_{j-1}\),
+\(B_j=m_j/(2W_{j-1})\), and \(\lambda=2+\sqrt2\).
+Taking coefficients of \((1-4z+2z^2)m(z)^2=(1-z)^2m(z)\) gives
+\[
+ W_j-4W_{j-1}+2W_{j-2}=m_j/2\qquad(j\ge3).
+\]
+Thus, starting with \((A_2,B_2,R_2)=(7/2,7/8,9/2)\), we have
+\begin{equation}\label{eq:ratios}
+ A_j=4-2/A_{j-1},\qquad B_j=B_{j-1}A_j/R_{j-1},\qquad
+ R_j=4-2/R_{j-1}+B_j.
+\end{equation}
+
+For \(j\ge2\) the \(A_j\) decrease strictly to \(\lambda\), by the
+first recurrence. In \(W_j-A_{j+1}W_{j-1}\) the terms indexed by
+\(0\le i\le j-2\) are \(m_i(m_{j-i}-A_{j+1}m_{j-i-1})\ge0\).
+The remaining terms sum to \(m_j+(2-A_{j+1})m_{j-1}>0\).
+Hence \(R_j>A_{j+1}>\lambda\), so \(B_j\) decreases strictly from
+\(j=2\). Since \(R_3<R_2\), the last recurrence now proves that
+\(R_j\) decreases strictly for \(j\ge2\). Also \(R_1=4>\lambda\).
+
+We evaluate~\eqref{eq:ratios} by interval arithmetic with denominator
+\(10^8\), rounding lower endpoints down and upper endpoints up after
+each update. For \(B_j\) we use the newly computed interval for \(A_j\).
+In particular,
+\[
+\begin{aligned}
+344968807 &\le 10^8 R_{95}\le344968921,\\
+341486646 &\le 10^8 R_{5000}\le341492682.
+\end{aligned}
+\]
+Throughout the paper terminating decimals denote exact rationals.
+It follows that
+\begin{equation}\label{eq:bands}
+ R_j\in[3.414,3.450]\quad(j\ge95),\qquad
+ R_j\in[3.414,3.415]\quad(j\ge5000).
+\end{equation}
+An alternative check uses
+\(4W_j=(2-j)m_j+(j+1)m_{j+1}\), obtained by induction from the
+two recurrences. For \(i\ge5\), \(3.4142\le m_{i+1}/m_i\le3.4143\)
+by induction. Substituting these bounds into the cross-multiplied
+inequalities gives~\eqref{eq:bands}. This is the route used in Lean.
+
+\subsection{An interval transfer rule}
+Set \(Q=100\,000\). For each state we store closed real intervals with
+integer endpoints. A cell \(I\) is valid for \(S\) at length \(k\) if
+\begin{equation}\label{eq:valid}
+ d\in\Z,\quad Q(d-F)/W_{k-1}\in I\quad\Longrightarrow\quad d\in E_k(S).
+\end{equation}
+Subtracting the same \(F\) at every length fixes the target left
+endpoint at zero. For \(d'=d-aW_{k-1}\) the coordinates satisfy
+\[
+ \frac{Q(d-F)}{W_{k-1}}
+ =aQ+\frac{1}{R_{k-1}}\frac{Q(d'-F)}{W_{k-2}}.
+\]
+Suppose \(R_{k-1}\in[r,s]\). For an allowed digit \(a\) and a valid
+child cell \([u,v]\), retain the parent cell
+\begin{equation}\label{eq:image}
+ aQ+\left[
+ \left\lceil\max(u/r,u/s)\right\rceil,\,
+ \left\lfloor\min(v/r,v/s)\right\rfloor
+ \right].
+\end{equation}
+Indeed this cell lies in \(aQ+[u,v]/R\) for every \(R\in[r,s]\).
+For every integer \(d\) satisfying the premise of~\eqref{eq:valid}
+in that cell, \(d'\) is an integer whose coordinate belongs to the
+child cell. Equations~\eqref{eq:edges} and~\eqref{eq:valid} now give
+the conclusion. This argument allows the coordinate grids at consecutive
+lengths to differ.
+
+For each state collect the images~\eqref{eq:image}, discard cells of
+nonpositive width and merge cells only if they overlap or touch on the
+real line. Keep at most \(L\) cells of greatest width, preferring the
+smaller left endpoint in a tie. Sort the retained cells by left endpoint.
+All of these operations preserve validity. Denote this transfer on
+families of cells by \(\mathcal T_{[r,s],L}\).
+
+\subsection{The invariant family}
+At \(k=13\) use \([0,13Q]\) at \(S_*\) and \([3.1Q,12.5Q]\) at each
+other state \(B\cup\{3,\ldots,7\}\) from Section~\ref{sec:seeds}.
+Leave all other states empty. The base checks imply validity because
+\[
+ F+13W_{12}\le186\,922\,707,\quad
+ F+3.1W_{12}\ge54\,000\,000,\quad F+12.5W_{12}\le177\,000\,000.
+\]
+
+For each new length \(k\ge14\) apply the transfer with the enclosure
+of \(R_{k-1}\) from~\eqref{eq:ratios} for \(k<96\) and the first band
+in~\eqref{eq:bands} thereafter. Use \(L=112\) for \(k<38\) and
+\(L=16\) afterwards. The following checkpoints are computed by
+\code{coverage.cpp}. The last column is the right endpoint of the
+standard cell containing zero, in grid units.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(k\)&Nonempty states&Retained cells&Right endpoint\\
+\midrule
+14&210&225&642097\\
+15&756&1840&549001\\
+16&2114&13832&616298\\
+38&12870&205631&1074485\\
+95&12870&202223&1084678\\
+96&12194&149307&1084691\\
+166&11529&138824&1078445\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:coverage}]
+The program tests containment of \([0,5Q]\) at the standard state
+at every length and checks equality of the full lists at lengths
+165 and 166. It also checks the resulting family \(\mathcal I\)
+by direct rational comparison. For each cell the union of the
+unrounded inner images from its children covers the entire cell.
+The second check enumerates allowable digits afresh and does not
+use the width cut.
+
+Validity at length 165 follows by finite induction from length 13.
+Every subsequent ratio belongs to the same band, so if \(\mathcal I\)
+is valid at one length, the inclusion just checked makes it valid at
+the next. Thus the standard state contains the required interval at
+every length, proving~\eqref{eq:coverage}. For \(k\ge165\) its cell
+even contains \([0,10Q]\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Stabilization follows from Theorem~\ref{thm:tail}. For each \(d\ge F\) take
+\[
+ k_d=\min\{k\ge13:d\le F+5W_{k-1}\}.
+\]
+This exists since \(W_j\to\infty\). An attaining suffix from
+Theorem~\ref{thm:coverage} embeds at every order \(n\ge2k_d-1\).
+This is an existence bound. It need not give the stabilization order
+for the multiplicity. At each \(n\ge25\), all integers from \(F\) to
+\(F+5W_{\lfloor(n+1)/2\rfloor-1}\) occur simultaneously.
+The stable omissions below \(F\) were counted exactly in
+Section~\ref{sec:seeds}, including the last omission \(G\). The
+boundary counts there give the remaining claims. Finally the number
+of distinct stable differences in \([0,d]\) for \(d\ge F\) is
+\(d+1-460\,276\), which gives~\eqref{eq:rank}.
+\end{proof}
+
+\section{A pointwise lower bound on multiplicity}\label{sec:double}
+
+A refinement of the interval certificate forces multiple paths for
+each sufficiently large target.
+\begin{theorem}\label{thm:lower}
+As \(d\to\infty\) through the integers,
+\[
+ \mu(d)\gg (d/\log d)^{\beta},\qquad
+ \beta=\frac{\log 2}{4\log(2+\sqrt2)}=0.141119\ldots .
+\]
+\end{theorem}
+
+\begin{proof}
+Use the narrower band in~\eqref{eq:bands}. Define a four-step operator
+\(\mathcal B\) on a family \(J\) by initializing \(U=J\) and
+\(V=\varnothing\) at every state, and repeating the following operations
+four times.
+\begin{enumerate}
+\item Generate the unmerged images \(X,Y\) from \(U,V\), respectively,
+using~\eqref{eq:image} and discarding intervals of nonpositive width.
+\item Add overlaps of distinct cells of \(X\) to \(Y\).
+In order of increasing left endpoint, let \(e\) be the largest earlier
+right endpoint. When a cell \([l,r]\) has \(l<e\), add
+\([l,\min(r,e)]\). Ignore singletons.
+\item Merge and retain at most 20 cells for each list at each state,
+as in Section~\ref{sec:interval}. Replace \(U,V\) simultaneously by
+the two resulting families.
+\end{enumerate}
+The output \(\mathcal B(J)\) is the final \(V\).
+Suppose each integer specified by the input cells has at least \(m\)
+witnesses. At each step \(U\) certifies at least \(m\) witnesses
+and \(V\) certifies at least \(2m\). Indeed, the images inherited
+from \(V\) preserve \(2m\) witnesses. For a fixed digit the child
+cells are disjoint and their images lie inside disjoint images under
+a common affine map. Thus each overlap added from \(X\) comes from
+two distinct first digits. Their witnesses are disjoint. On merging
+the intervals in \(Y\), we retain the uniform lower bound \(2m\).
+
+Starting with \(J_0=\mathcal I\) and iterating \(J_b=\mathcal B(J_{b-1})\),
+the finite check compares all states and cells and gives \(J_{60}=J_{66}\).
+In blocks 60 through 66 there are \(12\,267\) nonempty states and,
+respectively,
+\[
+ 230586,\ 230584,\ 230587,\ 230589,\ 230591,\ 230588,\ 230586
+\]
+cells. Each of these seven standard states has the cell
+\([1791,1\,072\,573]\). The code checks containment of \([Q/2,3Q]\)
+in a standard cell for every block from 1 to 66. It holds for \(J_0\)
+as well. The operator is deterministic, so \(J_{b+6}=J_b\) for every
+\(b\ge60\) and the containment persists.
+
+Start at any length \(k_0\ge5000\), so the narrower band applies from
+the first step. At length \(k_0+4b\) every cell of \(J_b\) guarantees
+at least \(2^b\) witnesses by induction. The same cells can certify
+successively higher counts at different lengths.
+
+Given \(d\), choose \(k\) by \(\Delta_{k-1}\le d<\Delta_k\). For
+\(k\ge5000\), \(R_{k-1}>3\) and \(W_{k-1}>6F\), so
+\[
+ \frac12\le1-\frac1{R_{k-1}}-\frac F{W_{k-1}}
+ \le\frac{d-F}{W_{k-1}}<R_k-1<3.
+\]
+With \(b=\lfloor(k-5000)/4\rfloor\), the initial length \(k_0=k-4b\)
+lies between 5000 and 5003. It follows from Theorem~\ref{thm:tail}
+that \(\mu(d)\ge2^{\lfloor(k-5000)/4\rfloor}\).
+Since \(d\asymp k\lambda^k\) by~\eqref{eq:asym} below,
+\(d/\log d\asymp\lambda^k\), giving the stated bound.
+\end{proof}
+
+\section{Cumulative and maximal multiplicities}\label{sec:asym}
+The inversion ranks, the division of the word into three parts and
+the simplex estimate below follow the method given by AlyciaBHZ
+for dyadic weights in a problem on the largest permanents~\cite{alycia}.
+Here the weights involve a factor linear in the index as well as
+exponential growth. We keep track of the varying cutoff \(x\) in each
+range \([\Delta_{k-1},\Delta_k)\). The argument uses only
+Theorem~\ref{thm:tail} and the growth of the weights. Write
+\[
+ C(x)=\sum_{0\le d\le x}\mu(d),\qquad H(x)=\max_{0\le d\le x}\mu(d),
+ \qquad a=\log\lambda,\quad c=\frac{3+2\sqrt2}{16}.
+\]
+All logarithms without a base are natural. The symbol \(\asymp\)
+means upper and lower bounds differing by a constant factor.
+
+\begin{theorem}\label{thm:counts}
+Let \(y>0\) solve \(cy\lambda^y=x\), and set \(t_0=\log_\lambda y\).
+As \(x\to\infty\),
+\begin{align}
+ C(x)&\asymp\frac{\Gamma(y+1)}{\Gamma(t_0+1)}
+ \exp\left(-\frac{(\log y)^2}{2a}+\frac{\log y}{2}\right),
+ \label{eq:cumulative}\\
+ \frac{C(x)}{x}\log\log x&\ll H(x)\le
+ \frac{C(x)}{x}\exp\left(O\left(\frac{\log x}{\log\log x}\right)\right).
+ \label{eq:peak}
+\end{align}
+\end{theorem}
+
+\subsection{Encoding the cost}
+Solving the recurrence for \(j\ge1\) gives
+\[
+ m_j=\frac{1+\sqrt2}{4}\lambda^j+
+       \frac{1-\sqrt2}{4}(2-\sqrt2)^j.
+\]
+The convolution has \(j-1\) interior products of the leading terms.
+The sum of the cross terms and the two endpoints is \(O(\lambda^j)\).
+Consequently
+\begin{equation}\label{eq:asym}
+ W_j=(cj+O(1))\lambda^j,\qquad
+ \Delta_j\sim c(1-\lambda^{-1})j\lambda^j.
+\end{equation}
+Let \(\Delta_{k-1}\le x<\Delta_k\). Then \(x\asymp k\lambda^k\) and
+\(k=y+O(1)\). Set \(v_i=W_{k-i}\) for \(1\le i\le k\).
+The ratio bounds give \(v_{i+s}\le\lambda^{-s}v_i\) for \(0\le s\le k-i\).
+
+Encode \(\pi\) by its Lehmer digits \(b_i\in\{0,\ldots,k-i\}\).
+At position \(i\), take the \((b_i+1)\)st smallest remaining label.
+All digits can be chosen independently. The displacement \(\pi(i)-i\)
+is the number of smaller labels to the right minus the number of larger
+labels to the left. Hence
+\[
+ D_k=\sum_{\substack{i<j\\\pi(i)>\pi(j)}}(v_i-v_j).
+\]
+Writing \(D^{(i)}\) for the part with first index \(i\), we obtain
+\begin{equation}\label{eq:digits}
+ (1-\lambda^{-1})b_iv_i\le D^{(i)}\le b_iv_i,\qquad
+ D^{(i)}\ge (b_i-1/(\lambda-1))v_i,
+\end{equation}
+where the last bound uses \(\sum_{j>i}v_j\le v_i/(\lambda-1)\).
+By Theorem~\ref{thm:tail}, \(C(x)\) counts precisely the codes of cost
+at most \(x\).
+
+\subsection{A volume estimate}
+Set \(t=\lfloor\log_\lambda k\rfloor\) and
+\(s=\lfloor\log_\lambda t\rfloor-A\), with \(A\) a sufficiently large
+fixed integer. Take \(k\) large enough that \(s\ge1\), and write
+\(I=\{s+1,\ldots,s+t\}\). We first establish
+\begin{equation}\label{eq:volume}
+ C(x)\asymp (k-s-t)!\,\frac{x^t}{t!\prod_{i\in I}v_i}.
+\end{equation}
+For \(i\le s+t\) we have \(v_i/x\asymp\lambda^{-i}\) with absolute
+constants because \(k-i\sim k\) uniformly. Thus
+\(t v_{s+j}/x\asymp\lambda^{A-j}\) for \(1\le j\le t\), and geometric
+summation gives
+\begin{equation}\label{eq:tailestimate}
+ \sum_{i\in I}v_i=O_A(x/t),\qquad
+ k\sum_{i>s+t}v_i=O_A(x/t).
+\end{equation}
+
+\emph{Upper bound.}
+Fix the first \(s\) digits and let
+\(u=(1-\lambda^{-1})\sum_{i\le s} b_i v_i\).
+For feasible middle digits, the disjoint unit boxes
+\(\prod_{i\in I}[b_i,b_i+1)\) lie by~\eqref{eq:digits} inside the simplex
+\[
+ z_i\ge0,\qquad
+ \sum_{i\in I}z_i v_i\le x-u+(1+1/(\lambda-1))\sum_{i\in I}v_i.
+\]
+If this is empty there are no codes. Otherwise the simplex volume,
+\eqref{eq:tailestimate} and \(1+h\le e^h\) bound the number of boxes by
+\[
+ \frac{x^t}{t!\prod_{i\in I}v_i}\exp(O_A(1)-tu/x).
+\]
+Sum the exponential factor over all prefixes, allowing each digit to
+range over all nonnegative integers. As
+\(t v_{s-j}/x\gg_A\lambda^j\), the resulting geometric series have
+product bounded by
+\(\prod_{j\ge0}(1-\exp(-c_1\lambda^j))^{-1}<\infty\) for some \(c_1>0\).
+There are \((k-s-t)!\) suffixes, giving the upper bound.
+
+\emph{Lower bound.}
+Set the first \(s\) digits to zero. By~\eqref{eq:tailestimate}, every
+suffix costs at most \(Kx/t\) for some fixed \(K=K(A)\). Put
+\(Y=x(1-K/t)\). Start with the simplex \(z_i\ge0\),
+\(\sum_{i\in I}z_i v_i\le Y\) and delete all points with
+\(z_i\ge k-i+1\) for any \(i\). The fraction deleted for one coordinate is
+\[
+ \left(1-\frac{(k-i+1)v_i}{Y}\right)_+^t
+ \le\exp\left(-\frac{t(k-i+1)v_i}{x}\right),
+ \qquad u_+=\max(u,0).
+\]
+For \(i=s+t-j\), use \(k-i+1\ge k/2\) and \(k\lambda^{-t}\ge1\).
+The last expression is at most \(\exp(-c_2\lambda^{A+j})\) with \(c_2>0\)
+independent of \(A\). Choose \(A\) large enough that the sum over
+\(j\ge0\) is below \(1/2\). At least half of the volume survives.
+Rounding down gives admissible digits and each code has preimage of
+volume at most one. By~\eqref{eq:digits} every suffix can be appended.
+Since \(Y^t\asymp_A x^t\), this proves~\eqref{eq:volume}.
+
+\subsection{Simplifying the count}
+Put \(T=\log_\lambda k\) and \(\rho=\log(x/(ck\lambda^k))=O(1)\).
+Uniformly for \(i\in I\),
+\[
+ \log v_i=\log(ck)+(k-i)a+O((i+1)/k).
+\]
+The errors sum to \(o(1)\). Since
+\(\log((k-s-t)!)=\log(k!)-(s+t)\log k+o(1)\), taking logarithms
+in~\eqref{eq:volume} gives
+\[
+ \log C(x)=\log(k!)-(s+t)\log k-\log(t!)+t\rho
+           +a(st+t(t+1)/2)+O(1).
+\]
+Replacing \(t\) by \(T\) and \(t!\) by \(\Gamma(T+1)\) changes the
+right side by \(O(1)\). Indeed, for \(\delta=t-T\in(-1,0]\), Stirling's
+formula gives \(\log(t!)-\log\Gamma(T+1)=\delta\log T+O(1/T)\).
+The other terms change by \(\delta(as+\rho+a/2)+a\delta^2/2\),
+and \(as=\log T+O(1)\). At \(T\) the terms in \(s\) cancel, leaving
+\[
+ \log(k!)-\frac{(\log k)^2}{2a}+\frac12\log k
+             -\log\Gamma(T+1)+T\rho+O(1).
+\]
+Now \(T\rho=(y-k)\log k+o(1)=\log\Gamma(y+1)-\log(k!)+o(1)\)
+because \(y-k=O(1)\). Substituting \(y\) for \(k\) in the other terms
+changes them by \(o(1)\). This proves~\eqref{eq:cumulative}.
+
+\subsection{The peak}
+Set \(p=\lceil\log_\lambda(4k)\rceil\), \(h=\lfloor k/p\rfloor\).
+Select digits at \(1,1+p,\ldots,1+(h-1)p\).
+With all other digits fixed the cost is injective on the selected digits.
+
+To see this, increase one digit \(b_i\) by one. This exchanges two
+adjacent remaining labels \(u<v\). Later choices depend on ranks, so
+only the position \(j>i\) at which the other label is taken changes
+its value. The cost increases by
+\((v-u)(v_i-v_j)\ge(1-\lambda^{-1})v_i\).
+Changing one digit by any amount changes the cost by at most \(k v_i\),
+since the adjacent label differences telescope. For two codes, first
+change their earliest differing selected digit \(i\). The combined
+effect of all subsequent selected digits is at most
+\[
+ k v_i\sum_{j\ge1}\lambda^{-jp}
+ =\frac{k v_i}{\lambda^p-1}<(1-\lambda^{-1})v_i,
+\]
+which proves injectivity. Therefore
+\[
+ H(x)\le\frac{k!}{\prod_{j=0}^{h-1}(k-jp)}
+       \le\frac{k!}{p^h h!}.
+\]
+Stirling's formula gives \(\log(p^h h!)\ge ak-O(k/\log k)\).
+Also \(\log(k!)-\log C(x)=O((\log k)^2)\) by~\eqref{eq:volume} and
+\(\log x=ak+O(\log k)\). This gives the upper bound
+in~\eqref{eq:peak}.
+
+For the lower bound, write \(\Phi(y)\) for the comparison function on
+the right of~\eqref{eq:cumulative}. Take constants \(B\ge A>0\) with
+\(A\Phi(y)\le C(x)\le B\Phi(y)\). Fix \(L>0\) so that
+\((B/A)e^{-L}<1/2\) and put
+\[
+ y'=y-L/\log y,\qquad x'=cy'\lambda^{y'}.
+\]
+Stirling's formula gives
+\(\log\Gamma(y'+1)-\log\Gamma(y+1)=-L+o(1)\), while the other
+terms in \(\log\Phi\) change by \(o(1)\). Thus
+\(\Phi(y')/\Phi(y)=e^{-L+o(1)}\), giving \(C(x')\le C(x)/2\) for
+large \(x\). Since
+\[
+ x-x'\sim\frac{aLx}{\log y},\qquad
+ C(x)/2\le C(x)-C(x')\le(x-x'+1)H(x),
+\]
+we obtain the lower bound from \(\log y\sim\log\log x\). This proves
+Theorem~\ref{thm:counts}. It remains to determine the order of the
+peak relative to the average.
+
+\section{Reproducing the results}\label{sec:checks}
+The supplementary archive contains the article source, two programs
+and a Lean project. The same sources are available in
+\href{https://github.com/SolutionSpaceLab/Solution-Space}{Solution Space},
+under A403329. In the extracted archive run the following commands with
+a C++20 compiler and Python 3.10 or later.
+\begin{verbatim}
+g++ -std=c++20 -O3 coverage.cpp -o coverage
+./coverage
+python3 spectrum.py
+python3 spectrum.py --audit all
+\end{verbatim}
+The C++ program constructs the 35 seed bitsets, the invariant family
+and the four-step cycle from scratch. It checks the full interval
+conditions and stops on failure. The table sizes serve as diagnostics.
+Each seed alphabet has span at most 16, so a shift or loss is bounded
+by \(16\sum_{j=0}^{12}W_j<3\cdot10^8\). Endpoint magnitudes are at
+most \(13Q\) by induction since \(8Q+13Q/3<13Q\). Ratio factors are
+bounded by \(4.5\cdot10^8\). Rational comparisons in the closure check
+use denominators at most 3450. The code uses signed 64-bit products
+for these operations and unsigned 64-bit words for the bitsets.
+
+The Python program checks small ranks, the corrected boundary, target
+counts and the ratio bounds. Its audit recomputes the seed bitsets
+with Python integers and direct score differences. For example,
+\code{--rank 13805370} gives difference \(\F\) with 23 witnesses.
+The rank conversion above the last omission uses~\eqref{eq:rank}.
+
+\subsection{Scope of the formal proofs}
+The sources use Lean 4.19.0 and Mathlib v4.19.0. With the Lean toolchain
+manager and Git installed, run
+\begin{verbatim}
+lake update
+lake exe cache get
+lake build A403329
+\end{verbatim}
+The formalization starts with the permanent as a sum over bijections.
+It proves the separation and suffix arguments, the sharp threshold
+for multiplicities, stabilization of each fixed rank, and the first
+tie with its two witnesses. The five-letter check uses kernel reduction.
+The coverage modules prove the weight identity and ratio bounds,
+the lifting of a child permutation, and the induction for arbitrary
+lengths. In particular, \code{A403329.Coverage.last\_missing}
+has two explicit inputs, a finite interval certificate
+(\code{Table}) and the absence of \(G\) among the thirteen-letter scores.
+The finite data in Sections~\ref{sec:seeds} and~\ref{sec:interval}
+are checked externally. The multiplicity bound in
+Section~\ref{sec:double} uses the C++ cycle check and a written argument.
+Section~\ref{sec:asym} is a mathematical proof on paper.
+
+\subsection*{Provenance and licensing}
+Under the direction of Hudi He, OpenAI Codex developed the mathematical
+arguments, programs and formal proofs and drafted the text. The initial
+computations suggested the first tie and the last omission. A separate
+Codex session reviewed the arguments, enumerated the thirteen-letter
+scores independently and found the four-step cycle and the peak lower
+bound. The problem statement adapts OEIS A403329~\cite{oeis} with
+changes of notation. Copyright \copyright\ 2026 Hudi He. The paper and
+its \LaTeX{} source are licensed under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+The original Lean, C++ and Python code is released under the MIT License.
+
+\clearpage
+\begin{thebibliography}{10}
+\small
+\bibitem{alycia} AlyciaBHZ,
+\emph{Does the centered log count of Hessenberg--Toeplitz permutations
+beating every smaller subdiagonal converge?}
+\href{https://github.com/the-omega-institute/trureturing-research/issues/24}{The Omega Institute,
+trureturing-research, issue 24}, 13 December 2026.
+See \emph{Counting via inversion ranks}.
+
+\bibitem{bunel} E. Bunel Horriere,
+\emph{Stabilization of the Largest Permanents of Hessenberg--Toeplitz Matrices},
+version 4.0.0, Zenodo, 2026. DOI \doi{10.5281/zenodo.25155059}.
+
+\bibitem{franco} F. Celeste,
+\href{https://github.com/FrancoCelesteAI/a403329/blob/7c3814de8404a3bc95d767b1b59e0741d7d5c1ee/written/proof.md}{\emph{A403329: the minimum permanent of a Hessenberg--Toeplitz matrix}},
+GitHub, revision \code{7c3814d}, 2026.
+
+\bibitem{det} H. He,
+\emph{Largest determinants and stabilization of leading ranks for
+Hessenberg--Toeplitz matrices with permuted entries}, Zenodo, 2026.
+DOI \doi{10.5281/zenodo.25235780}.
+
+\bibitem{moist} G. Lewis,
+\href{https://github.com/MoistGavin/open-math-solutions/blob/43f1365cbebaca7802b6a04f3f44e92bcebff454/notes/minimum-permanent.md}{\emph{The minimum Hessenberg--Toeplitz permanent, and the next possible value}},
+GitHub, revision \code{43f1365}, 2026.
+
+\bibitem{mcbratney} M. McBratney,
+\emph{New terms, checked bounds and a proof for twelve OEIS sequences
+(A402593, A365339 and others)}, Zenodo, 2026.
+DOI \doi{10.5281/zenodo.25084620}.
+
+\bibitem{weighted} The OEIS Foundation Inc.,
+\href{https://oeis.org/A003480}{A003480}, \emph{The On-Line Encyclopedia of
+Integer Sequences}. Accessed 15 December 2026.
+
+\bibitem{puckett} N. Puckett,
+\href{https://github.com/NoahPuckett-IO/Puckett_Math/blob/d416c356cd7b0123e76560598fdb3bda1365c17c/OEIS/A403329-MinimumPermanent/README.md}{\emph{Minimum permanent of a Hessenberg--Toeplitz matrix}},
+GitHub, revision \code{d416c35}, 2026.
+
+\bibitem{oeis} S. Spezia, with a recurrence proposed by F. Sik,
+\href{https://oeis.org/history/view?seq=A403329&v=22}{A403329, revision 22},
+\emph{The On-Line Encyclopedia of Integer Sequences},
+The OEIS Foundation Inc., 14 December 2026.
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+\end{thebibliography}
+\end{document}

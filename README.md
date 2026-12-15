@@ -1,6 +1,6 @@
 # Solution Space
 
-Lean 4 proofs for OEIS A202674, A403164, A402918, A331474 and A403325
+Lean 4 proofs for OEIS A202674, A403164, A402918, A331474, A403325 and A403329
 
 Hudi He · December 2026
 
@@ -78,6 +78,20 @@ $$
 
 - [A403325Fixed.lean](A403325Fixed.lean) proves that the best determinant with fixed first deviation $r$, divided by $M_n$, tends to $\exp(-\varphi^{-(r+1)}/\sqrt5)$. Index zero denotes the subdiagonal, followed by the first row from left to right. The limiting fractions for $r=0$ and $r=1$ are about 75.85% and 84.30%.
 
+## A403329 · The last missing difference above the minimum permanent
+
+[Read the paper](A403329/A403329.pdf) · [LaTeX](A403329/A403329.tex) · [OEIS A403329](https://oeis.org/history/view?seq=A403329&v=22)
+
+Assign $1,\ldots,n+1$ to the subdiagonal and first row of an upper Hessenberg–Toeplitz matrix. At each order, subtract the minimum permanent from every permanent. For each fixed nonnegative difference the number of assignments eventually stabilizes.
+
+Exactly **460,276** differences have stable multiplicity zero. The largest, **14,265,644**, occurs three times at order 24 and disappears at order 25. Each larger difference occurs at every sufficiently large order. At every order from 9 on, the first 23 distinct values have one witness each and the 24th has two, at difference 236.
+
+- [A403329.lean](A403329.lean) starts with the matrix permanent. It proves the exact stabilization threshold for the multiplicities (`sharp_threshold`), the corresponding result for leading ranks (`sharp_ranks`) and the first tie (`first_tie`, `sharp_eight`).
+- [A403329Coverage.lean](A403329Coverage.lean) proves the induction that extends finite interval checks to arbitrary lengths. [A403329Ratios.lean](A403329Ratios.lean) proves the required bounds on the convolution weights. In [A403329LastGap.lean](A403329LastGap.lean), `A403329.Coverage.last_missing` takes the interval table conditions and the absence of the target among 13-letter permutations as explicit hypotheses.
+- [coverage.cpp](A403329/coverage.cpp) generates and verifies the finite data, including all 35 initial alphabets, closure at length 166 and a six-block cycle for the multiplicity lower bound. [spectrum.py](A403329/spectrum.py) checks ranks, boundary cases and the initial bitsets independently. The paper gives the analytic estimates for cumulative and peak multiplicities.
+
+The paper relates the suffix statistic to [Bunel Horriere’s loss polynomial](https://doi.org/10.5281/zenodo.25155059) and credits [AlyciaBHZ’s inversion-rank counting method](https://github.com/the-omega-institute/trureturing-research/issues/24). Section 1 cites earlier proofs of the minimum.
+
 ## Reproduce the proofs
 
 Install [elan](https://github.com/leanprover/elan) and Git. Run the following in this directory. The first two commands obtain the dependencies and their build cache.
@@ -90,9 +104,10 @@ lake env lean -DwarningAsError=true A403164.lean
 lake env lean -DwarningAsError=true A402918.lean
 lake env lean -DwarningAsError=true A331474.lean
 lake build A403325
+lake build A403329
 ```
 
-The last command builds all six A403325 modules in dependency order. The first four sequences and the A403325 theorems `coefficient_formula`, `attained`, `Rates.relative_asymptotic` and `Rates.Fixed.retention` use only `propext`, `Classical.choice` and `Quot.sound`. The extremal classifications and the two bounds on tie-free ranks also use `Lean.ofReduceBool` through `native_decide`. Lean recomputes the finite certificates from the sources.
+The two build commands compile the A403325 and A403329 modules in dependency order. The first four sequences and the A403325 theorems `coefficient_formula`, `attained`, `Rates.relative_asymptotic` and `Rates.Fixed.retention` use only `propext`, `Classical.choice` and `Quot.sound`. The extremal classifications and the two bounds on tie-free ranks also use `Lean.ofReduceBool` through `native_decide`. Lean recomputes the A403325 certificates from the sources. The A403329 stabilization, first-tie and conditional coverage theorems use only the three standard axioms listed above.
 
 ## Independent finite checks
 
@@ -113,14 +128,23 @@ The third script sweeps across horizontal edges of the original walk and compare
 
 The fourth script computes each Hankel determinant independently by fraction-free elimination. It compares the results through index 128 with the coefficients of the proposed generating function and also checks the published OEIS terms.
 
+For A403329, use a C++20 compiler and Python 3.10 or later. The last command checks all 35 starting alphabets with Python integer bitsets.
+
+```sh
+g++ -std=c++20 -O3 A403329/coverage.cpp -o coverage
+./coverage
+python3 A403329/spectrum.py
+python3 A403329/spectrum.py --audit all
+```
+
 ## Licenses
 
 Copyright © 2026 Hudi He.
 
-- Original Lean proofs and Python verification scripts are available under the [MIT License](LICENSE-CODE).
+- Original Lean proofs, C++ programs and Python scripts are available under the [MIT License](LICENSE-CODE).
 - Papers, LaTeX sources, proof explanations and research notes, including this README and [the A403325 notes](A403325.md), are licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).
 - Adapted OEIS definitions and data retain their [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) terms and the attributions below.
 
 ## Sources and AI assistance
 
-The definitions follow [A202674](https://oeis.org/A202674), [A403164](https://oeis.org/A403164), [A402918](https://oeis.org/A402918), [A331473](https://oeis.org/A331473), [A331474](https://oeis.org/A331474) and [A403325](https://oeis.org/A403325), The OEIS Foundation Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Indexing and notation have been adapted for Lean. OpenAI GPT and Codex assisted in developing the arguments, writing the formal proofs and preparing the checks. Hudi He reviewed the proofs of A202674 and A403164. OpenAI Codex generated the arguments, Lean proofs and numerical checks for A402918, A331474 and A403325.
+The definitions follow [A202674](https://oeis.org/A202674), [A403164](https://oeis.org/A403164), [A402918](https://oeis.org/A402918), [A331473](https://oeis.org/A331473), [A331474](https://oeis.org/A331474), [A403325](https://oeis.org/A403325) and [A403329](https://oeis.org/A403329), The OEIS Foundation Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Indexing and notation have been adapted for Lean. OpenAI GPT and Codex assisted in developing the arguments, writing the formal proofs and preparing the checks. Hudi He reviewed the proofs of A202674 and A403164. OpenAI Codex generated the arguments, Lean proofs and numerical checks for A402918, A331474, A403325 and A403329. For A403329, Codex also drafted the paper and a separate Codex session reviewed the mathematics and computations.
