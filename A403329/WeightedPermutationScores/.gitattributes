@@ -1,0 +1,7 @@
+# Keep the input bytes used for the published verification checksums.
+lean/*.lean -text
+verification.log -text
+*.tex text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+LICENSE-CODE text eol=lf

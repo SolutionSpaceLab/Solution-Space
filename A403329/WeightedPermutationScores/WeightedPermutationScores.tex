@@ -1,0 +1,697 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Copyright (c) 2026 Hudi He. See the licensing statement at the end of the paper.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{152D43}
+\definecolor{refblue}{HTML}{145E72}
+\definecolor{slate}{HTML}{465E6C}
+\hypersetup{
+  pdftitle={A gcd criterion for cofiniteness of weighted permutation scores},
+  pdfauthor={Hudi He},
+  pdfsubject={Additive combinatorics and permutation statistics},
+  pdfkeywords={weighted permutation sums, lattice probabilities, cofiniteness, Lean 4},
+  linkcolor=refblue,citecolor=refblue,urlcolor=refblue
+}
+\setlength{\textwidth}{456pt}
+\setlength{\oddsidemargin}{-1.52pt}
+\setlength{\evensidemargin}{-1.52pt}
+\setlength{\textheight}{711pt}
+\setlength{\topmargin}{-45pt}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{29pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\arraycolsep}{4.7pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\small\color{slate}\textsc{Hudi He}\hfil
+    Weighted permutation scores}\vskip4pt\color{slate!45}\hrule height .35pt}}%
+  \def\@oddfoot{\hfil\small\color{slate}\thepage\hfil}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.7ex plus -.5ex minus -.2ex}%
+ {1.3ex plus .2ex}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.2ex plus -.4ex minus -.2ex}%
+ {1ex plus .2ex}{\normalsize\bfseries\color{ink}}}
+\makeatother
+\pagestyle{paper}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem*{mainthm}{Theorem A}
+\newtheorem*{central}{Central estimate}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\urlstyle{same}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\fontsize{17}{21}\selectfont\bfseries
+A gcd criterion for cofiniteness\\of weighted permutation scores\par}
+\vspace{9pt}
+{\large Hudi He\par}
+\vspace{3pt}{\small\color{slate}16 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let $w_0<w_1<\cdots$ be integers and suppose the ratios of consecutive
+positive terms of $(w_i-w_0)$ are bounded above. For a permutation
+$\pi$ of $\{1,\ldots,n\}$, assign the score
+$\sum_{i=1}^n(\pi(i)-i)w_{n-i}$. As $n$ varies, these scores omit only
+finitely many nonnegative integers if and only if the successive
+weight differences have greatest common divisor one. In that case,
+for every fixed polynomial $P$ and every sufficiently large target $d$,
+the number of representations of $d$ exceeds $P(d)$ at all sufficiently
+large lengths, with the length threshold allowed to depend on $d$.
+The proof transfers
+mass from an interval to a specified integer by Fourier inversion.
+A residue-class sampling argument bounds the measure of frequencies
+where most phases lie in a short arc. The criterion and the
+multiplicity bound are formalized in Lean~4.
+\end{abstract}
+
+\section{The criterion}
+
+Write $b_i=w_i-w_0$ and $\Delta_i=w_i-w_{i-1}$ for $i\ge1$, with $b_0=0$.
+Throughout, the weights are strictly increasing integers. We assume
+\begin{equation}\label{ratio}
+ \sup_{i\ge1} b_{i+1}/b_i<\infty.
+\end{equation}
+For $\pi\in S_n$ let
+\[
+ D_n(\pi)=\sum_{i=1}^n(\pi(i)-i)w_{n-i},\qquad
+ N_n(d)=\#\{\pi\in S_n:D_n(\pi)=d\},\qquad
+ \D=\bigcup_{n\ge1}D_n(S_n).
+\]
+A sequence of weights is \emph{primitive} if $\gcd_{i\ge1}\Delta_i=1$.
+
+\begin{mainthm}
+Under \eqref{ratio}, $\Z_{\ge0}\setminus\D$ is finite if and only if the
+weights are primitive. For primitive weights and any integers $p,M\ge0$,
+\begin{equation}\label{super}
+ \exists F\in\Z_{\ge1}\quad\forall d\in\Z_{\ge F}\quad
+ \exists k\in\Z_{\ge1}\quad\forall n\in\Z_{\ge k},\qquad N_n(d)>M d^p .
+\end{equation}
+\end{mainthm}
+
+For example, the weights $b_i=(3^i-1)/2$ have differences $3^{i-1}$.
+Distinct subset sums of these differences miss every integer whose
+ternary expansion contains a digit $2$. The full permutation statistic
+represents every sufficiently large integer. The conclusion also holds
+for $b_i=i^s$ with integer $s\ge1$, and for $0,1,q,q^2,\ldots$ with
+integer $q\ge2$. In the last example the successive differences within
+$q^k,q^{k+1},\ldots$ have gcd $q^k(q-1)$, although the full sequence
+is primitive.
+
+The motivating problem comes from OEIS A403329~\cite{oeis}.
+For the Hessenberg--Toeplitz permanent problem, He~\cite{he}
+expresses small differences above the minimum in the stable range as
+scores of suffix permutations with convolution weights and determines the
+last missing stable difference. Here we study cofiniteness and multiplicity
+for general weights satisfying \eqref{ratio}. The ratios may oscillate
+or approach one.
+
+\subsection{Related results}
+For unit steps $D_n$ is $\binom{n+1}{3}$ minus the sum of $j-i$ over
+noninversions $i<j$. Thus Sack and \'{U}lfarsson~\cite[Theorem 2.5 and
+Lemma 2.9]{sack} give the entire integer interval from $0$ to $(n^3-n)/6$
+for $n\ge4$. For any fixed modulus $a\ge2$, the weighted subsequence
+theorem of Grynkiewicz, Philipp and Ponomarenko~\cite[Theorem 1.1]{gpp}
+gives all residues for primitive weights at every sufficiently large length.
+Indeed, for large $n\ge a+1$ the first $n$ translated weights contain
+zero and generate $\Z/a\Z$. The multipliers are consecutive, and
+translation and reflection preserve coverage. Our argument for integer
+targets controls a growing range of frequencies.
+
+The local approximation theorem of Barbour, R\"ollin and
+Ross~\cite[Theorem 2.10]{brr} uses many unit cross-differences.
+In the array $b_i y$ the cross-difference is $(b_i-b_j)(y-y')$,
+so each row pair has at most $n-1$ unordered column pairs giving
+absolute value one. For estimates of characteristic functions
+by grouping rows or columns, see Roos~\cite[Theorems 1.2 and 1.4]{roos}.
+We give direct proofs using transpositions, with constants chosen to
+work also for a small number of exceptional phases.
+
+\section{Reduction to a central estimate}
+
+Reverse the positions and labels by setting $\sigma(j)=n-\pi(n-j)$
+for $0\le j<n$. Translation of the weights changes no score. Thus
+\begin{equation}\label{reverse}
+ D_n=\sum_{j<n}(j-\sigma(j))b_j=A_n-Z,\qquad
+ A_n=\sum_{j<n}j b_j,\qquad Z=\sum_{j<n} b_j\sigma(j).
+\end{equation}
+The rearrangement inequality gives $D_n\ge0$. Fixing the new last
+index in $\sigma$ embeds every representation at length $n$ into one
+at length $n+1$. In particular, $N_n(d)$ is nondecreasing in $n$.
+Any common divisor of the $\Delta_i$ divides every $b_i$ and every
+score, proving necessity. Conversely, primitivity gives a finite
+B\'ezout identity $\sum_{i=1}^{j_0} c_i b_i=1$, since the two sequences
+generate the same ideal of $\Z$.
+
+Fix an integer $R\ge2$ such that $b_{i+1}\le R b_i$ for $i\ge1$.
+For $n\ge2$ put
+\begin{equation}\label{scale}
+ B=b_{n-1},\quad \bar b=n^{-1}\sum_{i<n}b_i,\quad
+ T^2=\sum_{i<n}(b_i-\bar b)^2,\quad L=nT,\quad v=T/B .
+\end{equation}
+Here $T>0$ and $1/\sqrt2\le v\le\sqrt n$, by keeping the two endpoints
+for the lower bound and using $0\le b_i\le B$ for the upper bound.
+For uniform $\sigma$ write $p_m=\Pr(Z=m)$,
+$y_m=(m-\E Z)/L$ and $\mu_n=A_n-\E Z$.
+Define
+\begin{equation}\label{radius}
+ J_0=2(1+2R),\quad r=\frac{J_0}{2(1+J_0)},\qquad
+ c=\frac{(1-4r^2)^{5/2}}{16}.
+\end{equation}
+\begin{central}
+For primitive weights and all sufficiently large $n$,
+\begin{equation}\label{site}
+ Lp_m\ge c/2\qquad(m\in\Z,\ |y_m|\le r).
+\end{equation}
+\end{central}
+
+\begin{proof}[Proof of Theorem A from the central estimate]
+For this proof use subscripts on $T,L,\bar b$. Direct updating gives
+\begin{equation}\label{update}
+ \mu_{n+1}-\mu_n=\tfrac n2(b_n-\bar b_n),\qquad
+ T_{n+1}^2=T_n^2+\tfrac n{n+1}(b_n-\bar b_n)^2 .
+\end{equation}
+In particular $0<\mu_{n+1}-\mu_n\le L_{n+1}/2$ and
+$L_{n+1}/L_n\le J_0$, since $T_{n+1}\le T_n+b_n$ and
+$b_n\le R\sqrt2\,T_n$. Consecutive intervals
+$I_n=[\mu_n-rL_n,\mu_n+rL_n]$ overlap by \eqref{radius}.
+Their right endpoints tend to infinity. Taking $m=A_n-d$ in
+\eqref{site} gives
+\begin{equation}\label{count}
+ N_n(d)\ge\frac{c\,n!}{2L_n}\qquad(d\in I_n\cap\Z,\ n\ge N)
+\end{equation}
+for some $N\ge2$. Hence coverage starts at latest at
+$\max(0,\lceil\mu_N-rL_N\rceil)$. For a target in this union,
+choose a containing interval. Its index tends to infinity as $d$
+tends to infinity. Both $L_n$ and $d$ are at most $2n^2 b_1R^{n-2}$
+there. Factorial growth in \eqref{count}, followed by the embedding
+after \eqref{reverse}, gives \eqref{super}.
+\end{proof}
+
+\section{From an interval to its central lattice point}
+
+Write $e(x)=\exp(2\pi\mathrm{i}x)$, $\rho(x)=\min_{k\in\Z}|x-k|$,
+and $\phi(u)=\E e(u(Z-\E Z))$. The scaled Fourier variable is $z=Lu$.
+We shall prove in Sections~\ref{sec:perm}--\ref{sec:tail} that
+for fixed primitive weights as above,
+\begin{equation}\label{tail}
+ \lim_{H\to\infty}\limsup_{n\to\infty}
+       \int_H^{L/2}|\phi(z/L)|\,dz=0 .
+\end{equation}
+For the central estimate a single fixed bound $c/256$ on the integral,
+valid beyond a fixed $H$ for all sufficiently large $n$, will suffice.
+
+\subsection{A comparison distribution}
+Put $a_i=(b_i-\bar b)/T$ and let $U_i$ be independent uniforms on
+$[-1/2,1/2]$. Then $\sum a_i=0$ and $\sum a_i^2=1$.
+The variable $X=\sum a_iU_i$ has an even density $f$, decreasing
+in the weak sense on $[0,\infty)$. In fact convolution with a centered
+uniform density preserves this property by averaging over a sliding
+interval. Zero coefficients may be dropped and at least two coefficients
+are nonzero. We have $\E X^2=1/12$ and
+$\E X^4=1/48-\sum_i a_i^4/120\le1/48$.
+
+For $0<t<1/2$ put $s=1-4t^2$ and $D=s^{-1/2}$. We claim
+$f(t)\ge 3s^{5/2}/32$. The integral of $(3x^2-t^2)f(x)$ is $s/4$.
+Its contribution from $[-t,t]$ is nonpositive, since replacing $f(x)$
+there by $f(t/\sqrt3)$ increases the integral to zero. For
+$t<|x|\le D$ the contribution is at most $2D^3f(t)$. Beyond $D$
+it is at most $3s\E X^4\le s/16$. This proves the claim.
+In particular there is a fixed $r'\in(r,1/2)$ such that
+$f(x)\ge c$ on $[-r',r']$ for every $n\ge2$.
+
+Assign to $\sigma(i)$ the rank of $U_i$, starting at zero.
+This couples $X$ to $Y=(Z-\E Z)/L=\sum_i a_i(\sigma(i)-(n-1)/2)/n$.
+Conditionally on $U_i$, the rank has binomial law with parameters
+$n-1,U_i+1/2$. Thus for $E_i=(\sigma(i)-(n-1)/2)/n-U_i$ we have
+$\E E_i^2=(2n-1)/(12n^2)$. Exchangeability and $\sum a_i=0$ give
+$\E(Y-X)^2=\E E_0^2-\E E_0E_1\le 2\E E_0^2$.
+Fix $0<\lambda\le r'-r$. For every $|y|\le r$,
+\[
+ \Pr(|Y-y|\le\lambda)
+ \ge\Pr(|X-y|\le3\lambda/4)-16\E(Y-X)^2/\lambda^2
+ \ge 11\lambda c/8
+\]
+for sufficiently large $n$. The first probability on the right is at
+least $3\lambda c/2$. If $\lambda L\ge2$, the window around $y_m$
+contains at most $5\lambda L/2$ lattice sites. Consequently
+\begin{equation}\label{good}
+ |y_m|\le r\quad\Longrightarrow\quad
+ \exists k\in\Z,\quad |k-m|\le\lambda L,\quad Lp_k\ge 11c/20 .
+\end{equation}
+
+\begin{proof}[Proof of the central estimate assuming \eqref{tail}]
+Integer Fourier inversion gives
+\[
+ Lp_m=\int_{-L/2}^{L/2}\phi(z/L)e(-zy_m)\,dz .
+\]
+Choose $H\ge1$ as after \eqref{tail}. For $|k-m|\le\lambda L$,
+the range $|z|\le H$ contributes at most $2\pi\lambda H^2$
+to $L|p_k-p_m|$, and the rest at most $4c/256$ by symmetry.
+Fix $\lambda$ small enough that the sum is at most $c/32$.
+Equation~\eqref{good} now yields $Lp_m\ge (11/20-1/32)c>c/2$.
+\end{proof}
+
+\section{Three bounds for random permutations}\label{sec:perm}
+
+Positions and labels run from $0$ to $n-1$. We count phases with multiplicity.
+For fixed $u$ let $\theta_i=u b_i$, considered modulo one, and write
+$P=|\phi(u)|$. Centering changes only a factor of modulus one.
+We use the elementary estimates
+\[
+ 4\rho(x)\le |e(x)-1|\le 2\pi\rho(x),\qquad
+ 4\rho(x)\left|\sum_{y=0}^{n-1}e(xy)\right|\le2 .
+\]
+The first follows from the sine bounds on a half period, the second
+by summing a geometric progression.
+
+\subsection{Pairing}
+For $n\ge64$, set $V(x)=\min(n^2\rho(x)^2,1)$ and $\kappa=1/4096$.
+Then
+\begin{equation}\label{pair}
+ P\le\exp\left(-\frac{\kappa}{2n}
+                   \sum_{i,j<n}V(\theta_i-\theta_j)\right).
+\end{equation}
+To prove this, first fix $x,a\in\R$ and a set $A\subseteq\{0,\ldots,n-1\}$
+with $|A|\ge15n/16$. Write $V=V(x)$. Take the largest integer
+$d$ with $2d\le n$ and $d\rho(x)\le1/2$. Then $d\ge1$ and
+$4d\rho(x)\ge\min(n\rho(x),1)$, since either $4d\ge n$ or
+$(d+1)\rho(x)>1/2$. Hence $|e(dx)-1|^2\ge V$.
+Set $G(y)=|e(x(y-a))-1|^2$ on $A$, and $G(y)=V/2$ on its complement.
+For $0\le y<n-d$ we have $V\le2(G(y)+G(y+d))$ by the triangle
+inequality or the complement convention. Summation gives
+$\sum_{y<n}G(y)\ge nV/8$. Subtracting at most $nV/32$ gives
+$\sum_{y\in A}G(y)\ge |A|V/12$.
+
+Fix $k=\lfloor n/32\rfloor$ disjoint pairs $(i_t,j_t)$ of distinct
+positions before sampling $\sigma$. Put $\Psi=e(\sum_i\theta_i\sigma(i))$,
+$x_t=\theta_{i_t}-\theta_{j_t}$, $V_t=V(x_t)$ and
+$F_t=(1+e(x_t(\sigma(j_t)-\sigma(i_t))))/2$.
+Averaging independently over the identity and the transposition in
+each pair preserves the expectation and gives
+\[
+ P^2=\left|\E\left[\Psi\prod_{t=1}^k F_t\right]\right|^2
+ \le \E\prod_{t=1}^k |F_t|^2 .
+\]
+Let $\mathcal F_t$ record the labels on the first $t$ pairs.
+Given $\mathcal F_{t-1}$ and $\sigma(i_t)$, the second label is
+uniform on a set of size $n-2t+1\ge15n/16$. Since
+$|(1+e(s))/2|^2=1-|e(s)-1|^2/4$, the preceding estimate gives
+$\E(|F_t|^2\mid\mathcal F_{t-1})\le1-V_t/48$.
+Conditioning from the last pair to the first gives
+$P^2\le\prod_t(1-V_t/48)\le\exp(-\sum_t V_t/48)$.
+
+Choose each pair to maximize the remaining cost. Write $S$ for the
+ordered sum in \eqref{pair} and $U=\sum_t V_t$. At step $t$ at most
+$4n$ ordered entries are removed, each of cost at most $V_t$. Each
+surviving entry costs at most $U/k$. Writing $n=32k+r_0$ with $k\ge2$
+and $0\le r_0<32$ gives $n\le48k$. Thus
+$S\le4nU+n^2U/k\le52nU$, and $P\le\exp(-S/(4992n))$ implies \eqref{pair}.
+
+\subsection{A cluster and its exceptions}
+Let $K\ge4$, choose an integer $h\ge2K^{16}$, and fix $W\ge64h$.
+Put $\delta=W/n$ and $\epsilon=1/(64h^2)$. A frequency is
+\emph{concentrated} if some center $\xi\in\T$ has all but at most
+$\epsilon n$ phases in the closed arc of radius $\delta/2$.
+For such a center let $m$ count the phases outside the concentric
+arc of radius $\delta$. Then
+\begin{equation}\label{group}
+ P\le K^{-8m}.
+\end{equation}
+Pair each of these $m$ outside positions $i$ with a private set $H_i$
+of $h$ inner positions. There are enough positions since $m\le\epsilon n$.
+For each group, average over the $h$ swaps $(i,j)$ with $j\in H_i$.
+This again preserves the expectation. Its multiplier is
+\[
+ F_i=\frac1h\sum_{j\in H_i}
+ e\bigl((\theta_i-\theta_j)(\sigma(j)-\sigma(i))\bigr).
+\]
+Given all preceding groups, expand $|F_i|^2$. For distinct $j,k\in H_i$
+fix the other labels in this group, including those at $i,k$.
+The label at $j$ is uniform over a set missing at most
+$(h+1)m\le n/(16h)$ labels. Its coefficient $\theta_i-\theta_j$ has
+distance greater than $\delta/2$ from the integers. The complete geometric sum has modulus
+at most $n/W$. After removing missing labels and dividing by the
+remaining size, the modulus is at most
+$(n/W+n/(16h))/(n-n/(16h))\le1/h$.
+The diagonal terms give $1/h$, so the conditional second moment
+is at most $2/h$. The groups are disjoint. Iterating as for the pairs
+gives $P^2\le(2/h)^m$, as required.
+
+At a nonconcentrated frequency each row in \eqref{pair} has at least
+$\epsilon n$ entries equal to one. It follows that $P\le e^{-\alpha n}$
+with $\alpha=\kappa\epsilon/2$. We need a further bound because the
+length $L$ in the inversion integral can grow exponentially.
+
+\subsection{Phases spread over many arcs}
+
+Fix $0<\gamma<1/4$, let $\tau=\gamma(2R)^{-4/\gamma}/32$,
+$J=\lceil1/\tau\rceil$, and require $W\ge1/\tau$.
+Call $u$ \emph{covered} if $J$ arcs of radius $\delta$ together
+contain all but at most $\gamma n$ phases. We claim
+\begin{equation}\label{dispersed}
+ u\ \text{not covered}\qquad\Longrightarrow\qquad P\le(2R)^{-n}.
+\end{equation}
+
+Repeatedly discard the remaining phases in any radius-$\delta$ arc
+containing more than $\tau n$ of them. At most $J$ arcs are used.
+If $u$ is not covered, the remaining positions form a set $I$
+of size $k>\gamma n$. For $i,j\in I$ put
+$G_{ij}=\sum_{y<n}e((\theta_i-\theta_j)y)$. Each row has
+$\sum_{j\in I}|G_{ij}|\le2\tau n^2$.
+Indeed at most $\tau n$ near terms cost $n$ each, and each other
+term costs at most $n/(2W)$.
+
+Extend permutations of $I$ by the identity off $I$. For a function
+$x:\{0,\ldots,n-1\}\to\{0,\ldots,n-1\}$ put
+\[
+ F(x)=\sum_{q\in S_I}e\left(\sum_{i<n}\theta_{q(i)}x(i)\right).
+\]
+The modulus of $\sum_{\sigma\in S_n}F(\sigma)$ is $k!\,n!\,P$
+by reindexing. Cauchy--Schwarz, followed by enlarging the sum
+to all functions, gives
+\[
+ (k!\,n!\,P)^2\le n!\sum_x |F(x)|^2 .
+\]
+Expand the square and sum separately over each $x(i)$. Taking
+absolute values after these sums gives
+\[
+ \sum_x |F(x)|^2
+ \le n^{n-k}\sum_{q,r\in S_I}\prod_{i\in I}|G_{q(i),r(i)}|
+ \le n^{n-k}k!(2\tau n^2)^k .
+\]
+For the last inequality, with $q$ fixed extend the sum over $r$
+to all functions $I\to I$ and multiply the row sums.
+Since $t^t/t!\le e^t\le3^t$ for positive integers $t$,
+\[
+ P^2\le\frac{n^n}{n!}\frac{(2\tau n)^k}{k!}
+ \le 3^n(6\tau/\gamma)^k
+ \le 3^n(2R)^{-4n}\le (2R)^{-2n}.
+\]
+This proves \eqref{dispersed}.
+
+\section{Measuring the exceptional frequencies}\label{sec:measure}
+
+We work in $-1/2\le u\le1/2$. All arc conditions are measurable.
+For fixed choices of covered indices and arc assignments the joint
+conditions on $u$ and the centers form a closed subset of a compact
+product. Take a finite union and project onto the frequency coordinate.
+We use measurable upper covers as well, so no measurable choice of
+centers is required.
+
+\subsection{Propagation along one residue class}
+
+For a positive integer $D$ write $[x]_D=\lfloor D\{x\}\rfloor$,
+where $\{x\}$ is the fractional part. Matching digits imply
+$\rho(x-y)\le1/D$. Fix a positive integer $q$, let $Q=R^q$ and
+$D=8Q$. Record the initial bin $\lfloor (u+1)D b_1\rfloor$,
+with at most $2Db_1$ possibilities. Suppose $u,u'$ have the same
+bin, and on some one residue class modulo $q$ we have
+\[
+ \rho((u-u')b_i)\le1/(4Q)\qquad(0\le i<n,\ i\equiv r_0\bmod q).
+\]
+Then $d=|u-u'|$ satisfies $d B\le1/2$.
+In fact $d b_1\le1/(4Q)$, so $d b_j\le1/4$ for $j\le q$.
+For $q<j<n$ take the selected index $i\in[j-q,j)$.
+By induction $d b_i\le1/4$, so the circular bound is an ordinary
+bound $d b_i\le1/(4Q)$. Now $b_j\le Qb_i$ gives $d b_j\le1/4$.
+
+For every code below whose frequencies have pairwise distance at most
+$\ell$, an interval of length $2\ell$ centered at any one of its
+frequencies suffices. Empty classes can be omitted.
+
+\subsection{Covered frequencies and the nonconcentrated integral}
+
+Choose $g\ge5$ integral with $8R\le\exp(\alpha g/8)$ and set
+$\gamma=1/g$. Choose $\tau,J$ as above, enlarge $W$ to satisfy both
+width conditions, and fix $q\ge1$ with $J+1\le\exp(\alpha q/8)$.
+Take $n$ large enough that $2\delta+1/D\le1/(4Q)$.
+
+For a covered frequency fix $J$ witnessing centers and at most
+$\lfloor n/g\rfloor$ exceptional indices. Record the initial bin,
+the $J$ center digits and a residue class modulo $q$ containing at
+most $\lfloor n/(gq)\rfloor$ exceptional indices. Such a class exists
+by averaging. For each index in this class record either a covering
+center number or a mark for an exception. Record the phase digits
+of the marked positions in order. Equal codes have phase distances
+at most $2\delta+1/D$ at sampled positions. The preceding argument
+therefore gives diameter at most $1/(2B)$.
+Padding unused slots with a fixed symbol, the number of codes is at most
+\[
+ 2Db_1\,qD^J(J+1)^{\lfloor n/q\rfloor+1}
+ D^{\lfloor n/(gq)\rfloor}\le C\exp(\alpha n/4)
+\]
+with fixed $C$, since $D\le(8R)^q$. Absorbing $C$ for large $n$
+gives the length bound
+\begin{equation}\label{covered}
+ |\{u:\ u\text{ is covered}\}|\le e^{\alpha n/2}/B .
+\end{equation}
+Let $\mathcal U$ denote the nonconcentrated part of the period.
+On its covered part use $e^{-\alpha n}$ and \eqref{covered},
+and on its complement in $\mathcal U$ use \eqref{dispersed}.
+Since $L/B\le n^{3/2}$ and $B\le b_1 R^{n-2}$,
+\begin{equation}\label{nonconc}
+ L\int_{\mathcal U}|\phi(u)|\,du
+ \le n^{3/2} e^{-\alpha n/2}+b_1 n^{3/2}2^{-n}=o(1).
+\end{equation}
+
+\subsection{A single arc with few exceptions}
+
+For an integer $m\ge0$ let $E_m$ consist of $u\in[-1/2,1/2]$ for which
+some closed arc of radius $\delta$ contains at least $n-m$ phases,
+counted with multiplicity. We prove the following bound for
+$W\ge1$, $n\ge\max(R^2,(16W)^2)$ and $2m+2\le n$:
+\begin{equation}\label{layer}
+ |E_m|\le \frac{64 b_1\delta}{B}\,K^m\qquad(K\ge R^{25}).
+\end{equation}
+The dependence on $m$ is essential. Recording the locations of all
+exceptions individually would introduce a factor growing with $n$
+even at a fixed positive level.
+
+\paragraph{A single difference.}
+For a positive integer $C$, the condition $\rho(uC)\le2\delta$
+has measure at most $64\delta$ in the period. Divide according to
+$\lfloor4C(u+1)\rfloor$, with at most $8C$ values.
+For two points in the same bin, $d=|u-u'|$ satisfies $dC\le1/4$
+and $\rho(dC)\le4\delta$, so $dC\le4\delta$. The interval cover
+above proves the assertion.
+
+For $m=0$, the phase at index zero shows $\rho(u b_i)\le2\delta$
+for every $i<n$. Use the bins just described with $C=b_1$.
+For two frequencies in one bin, $\rho(d b_i)\le4\delta$ for all $i<n$
+and $d b_1\le4\delta$. Since $16W\le\sqrt n$ and $R\le\sqrt n$,
+we have $4R\delta\le1/4$. If $d b_i\le4\delta$ for $1\le i<n-1$, then
+$d b_{i+1}\le4R\delta\le1/4$, so $d b_{i+1}=\rho(d b_{i+1})\le4\delta$.
+Thus $d B\le4\delta$. The $8b_1$ bins give \eqref{layer} at level zero.
+
+\paragraph{Short span.}
+Suppose $m\ge1$ and $B\le2b_1R^{4m}$.
+The first and last positions in the witnessing arc have indices
+$i\le m$ and $j\ge n-1-m$ with $i<j$. Their positive difference
+$C=b_j-b_i$ satisfies $\rho(uC)\le2\delta$. Taking the union over
+at most $(m+1)^2$ pairs gives $|E_m|\le64(m+1)^2\delta$.
+This suffices since $m+1\le R^m$ and $2R^{6m}\le K^m$.
+
+\paragraph{Long span.}
+Suppose $m\ge1$ and $B>2b_1R^{4m}$.
+For this estimate choose $q$ maximal subject to $1\le q\le m+1$ and
+$R^{2q}\le n$, and put $Q=R^q$, $D=8Q$ as before. Then $D\le n$,
+$2\delta+1/D\le1/(4Q)$, and
+$n^{\lfloor m/q\rfloor}\le R^{4m}$. For the last assertion, either
+$q=m+1$ or $n<R^{2(q+1)}\le R^{4q}$.
+Choose a residue class with at most $\lfloor m/q\rfloor$ exceptions.
+Record the initial bin, the residue, the center digit, and a padded
+list of the indices and phase digits of the sampled exceptions.
+The number of such codes is at most
+\[
+ 2Db_1\,qD(1+nD)^{\lfloor m/q\rfloor}
+ \le128 b_1 R^3 R^{15m}.
+\]
+Indeed $q\le R^q$, $1+nD\le n^3$, and $q\le m+1$.
+At each sampled index, equal codes give circular distance at most
+$2\delta+1/D$. Hence $d B\le1/2$ by propagation.
+
+At least $n-2m$ positions are good for both frequencies.
+Their extreme indices $i,j$ satisfy $i\le2m$, $j\ge n-1-2m$.
+Thus $b_i\le b_1 R^{2m}$ and $b_j\ge B/R^{2m}$, giving
+$b_j-b_i\ge B/(2R^{2m})$. Both frequencies put this difference
+within $2\delta$ of an integer after multiplication. Therefore
+$d(b_j-b_i)\le4\delta$, using $dB\le1/2$. The diameter is at most
+$8\delta R^{2m}/B$. Multiplying twice this bound by the code count gives
+$2048 b_1 R^3 R^{17m}\delta/B$. Since
+$32R^3R^{17m}\le R^{25m}$, this proves \eqref{layer} in all cases.
+
+\section{The Fourier tail}\label{sec:tail}
+
+The choices can now be made in order. Take $K=R^{25}$ and any
+integer $h\ge2K^{16}$. These fix $\epsilon$ and $\alpha$. Choose
+$g,\gamma,\tau,J,W,q$ as for \eqref{covered} and hold them fixed.
+By symmetry it suffices to integrate over $0\le u\le1/2$.
+
+\subsection{One separated phase}
+
+There are $\eta>0$ and $N\ge j_0+1$ such that for every $n\ge N$,
+every $u\in[1/(2B),1/2]$ and every $\xi\in\T$, there is an index
+$i<n$ with $\rho(\theta_i-\xi)\ge\eta$. The index may depend on
+$n,u,\xi$ and is chosen before sampling $\sigma$.
+Indeed let $C=\sum_{i=1}^{j_0}|c_i|$ in the B\'ezout identity
+after \eqref{reverse}. Choose $s>0$ with
+$s\le1/4$, $Rs\le1/2$ and $Cb_1s\le1/2$.
+If all phases were within distance strictly less than $s/2$ of
+one center, comparison with phase zero would give $\rho(u b_i)\le s$
+for every $i<n$. Then $u=\rho(u)\le Cs$ and $u b_1\le1/2$,
+so $u b_1\le s$. Inductively $u b_i\le s$ at every position,
+contradicting $uB\ge1/2$. Take $\eta=s/2$.
+
+For any such center, let $m$ count phases at distance greater than
+$W/n$ from it. Then
+\begin{equation}\label{outlier}
+ nP\le M_0(m+1),\qquad M_0=32(1+W)/\eta .
+\end{equation}
+Fix a separated position $i$. For each permutation, swap its label
+$y=\sigma(i)$ with its cyclic successor $y+1\bmod n$, located at
+position $j$. This map is bijective, with the predecessor operation
+as inverse. Unless $y=n-1$, the exponential
+$e(\sum_t\theta_t\sigma(t))$ acquires the factor $e(\theta_i-\theta_j)$.
+If $j$ is in the arc, this factor differs from $e(\theta_i-\xi)$
+by at most $2\pi W/n$. Otherwise we use the bound two, also used
+at wraparound. The wraparound probability is $1/n$. Conditionally
+on $y$, the position $j$ is uniform outside $i$, so the probability
+that $j$ is outside the arc is at most $m/(n-1)$.
+Averaging and using the bijection gives
+\[
+ 4\eta P\le |1-e(\theta_i-\xi)|P
+ \le 2\pi W/n+2/n+2m/(n-1).
+\]
+This implies \eqref{outlier}.
+
+\subsection{Integration away from zero}
+
+The nonconcentrated contribution tends to zero by \eqref{nonconc}.
+Let $\mathcal C_n$ be the concentrated part of $[1/(2B),1/2]$.
+For each $u\in\mathcal C_n$ choose a witnessing center and let $m$ be
+its actual outer exception count. Then $m\le\epsilon n$ and $u\in E_m$.
+Combining \eqref{group} and \eqref{outlier} with powers $1/4$ and $3/4$
+gives one term of the following bound. All other terms are nonnegative.
+\[
+ \ind_{\mathcal C_n}(u)P
+ \le \sum_{m=0}^{\lfloor\epsilon n\rfloor}
+ \ind_{E_m}(u)K^{-2m}\bigl(M_0(m+1)/n\bigr)^{3/4}.
+\]
+For large $n$ every index in the sum satisfies $2m+2\le n$.
+Integrating, applying \eqref{layer}, multiplying by $L$ and then
+extending the numerical sum to infinity gives the upper bound
+\[
+ 64 b_1 W\,v\, (M_0/n)^{3/4}
+ \sum_{m\ge0}(m+1)^{3/4}K^{-m}=O(n^{-1/4}),
+\]
+since $v\le\sqrt n$. This is where the uniform separation supplied
+by the arithmetic condition enters.
+
+\newpage
+\subsection{The range without wrapping}
+
+For $uB\le1/2$ let $x=nuB$, so $z=xv$.
+All pairwise distances are ordinary differences in absolute value.
+For $0\le t\le nu$ with $tB\le1$, the sum in \eqref{pair} is at
+least $t^2\sum_{i,j}(b_i-b_j)^2=2n t^2 T^2$.
+If $x\le1$, taking $t=nu$ gives $P\le e^{-\kappa z^2}$.
+Otherwise $t=1/B$ gives $P\le e^{-\kappa v^2}$.
+
+We show that $z^2P$ is uniformly bounded when $x>1$.
+For nonconcentrated frequencies use $z\le n^{3/2}/2$ and
+$P\le e^{-\alpha n}$. In the concentrated case the extreme indices
+$i,j$ in the outer arc satisfy $i<j$, $i\le m$, $j\ge n-1-m$ for
+large $n$. Since $b_j-b_i\ge1$,
+\[
+ B\le R^m b_j\le (1+b_1)R^{2m}(b_j-b_i),\qquad
+ u(b_j-b_i)\le2W/n .
+\]
+Thus $x\le2W(1+b_1)R^{2m}$. The geometric mean of
+$e^{-\kappa v^2}$ and $K^{-8m}$ bounds $P$.
+Consequently $z^2 P$ is bounded by a constant times
+$v^2e^{-\kappa v^2/2}(R/K)^{4m}$, uniformly in $m,n$.
+
+The boundary between the two ranges is $z=nv/2\to\infty$.
+For $H\ge1$ the part above $H$ in the range without wrapping
+has integral at most $C'/H$ for a fixed $C'$. The rest tends
+to zero. This proves \eqref{tail} and completes the argument.
+
+\section{Formal verification and scope}
+
+The accompanying \href{https://github.com/SolutionSpaceLab/Solution-Space/tree/main/A403329/WeightedPermutationScores}{source package}
+uses Lean 4.19.0 and Mathlib v4.19.0. The two statements of
+Theorem~A appear in the namespace \code{A403329Cofinite}.
+The equivalence is \code{score\_criterion}. The growth assertion
+\code{score\_multiplicity} has the quantifiers in \eqref{super}.
+The verification log records a pass for 97 modules with
+\code{lean -j1 -s8192} and lists SHA-256 digests for each source,
+object and module log. The axiom reports for both final theorems
+list only \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+The Lean proof uses the fixed tail bound $c/256$ stated after
+\eqref{tail}. It establishes \eqref{site} and \eqref{count} and
+gives a sufficient coverage threshold in terms of the starting
+length, whose existence it proves. The main proof uses a layer bound
+with a larger prefactor valid for $K\ge R^{19}$. The separate theorem
+\code{formula16\_strong} proves \eqref{layer} with coefficient $64$
+for every $K\ge R^{25}$. The theorem \code{formula16\_manuscript}
+also gives the earlier bound with coefficient $100$ and $K=(4R^2)^{128}$.
+The application of \eqref{covered} takes $\gamma=1/g$ with $g\ge5$ integral.
+All claims here concern the complete label set $\{0,\ldots,n-1\}$.
+
+\subsection*{Provenance and licensing}
+Under Hudi He's direction, OpenAI Codex developed the arguments,
+wrote the Lean proofs and drafted the paper. A separate Codex
+session checked the exposition against the formal statements.
+The motivating problem is credited to OEIS A403329~\cite{oeis}.
+Copyright \copyright\ 2026 Hudi He. The paper and its \LaTeX{}
+source are licensed under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+The original Lean and Python code is released under the MIT License.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{brr} A. D. Barbour, A. R\"ollin and N. Ross,
+\emph{Error bounds in local limit theorems using Stein's method},
+\arxiv{1707.05995v2}.
+
+\bibitem{gpp} D. J. Grynkiewicz, A. Philipp and V. Ponomarenko,
+\emph{Arithmetic-progression-weighted subsequence sums},
+\arxiv{1102.5351v2}.
+
+\bibitem{he} H. He, \emph{The last missing value above the minimum
+permanent of a Hessenberg--Toeplitz matrix with permuted entries},
+Zenodo, 2026. DOI \doi{10.5281/zenodo.25242313}.
+
+\bibitem{roos} B. Roos, \emph{New inequalities for permanents and
+hafnians and some generalizations}, \arxiv{1906.06176v2}.
+
+\bibitem{sack} J. Sack and H. \'{U}lfarsson,
+\emph{Refined inversion statistics on permutations},
+\arxiv{1106.1995v2}.
+
+\bibitem{oeis} S. Spezia, with a recurrence proposed by F. Sik,
+\href{https://oeis.org/history/view?seq=A403329&v=22}{A403329, revision 22},
+\emph{The On-Line Encyclopedia of Integer Sequences},
+The OEIS Foundation Inc., 2026.
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+\end{thebibliography}
+\end{document}

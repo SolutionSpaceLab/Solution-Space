@@ -1,0 +1,613 @@
+A403329TheoremA, Lean 4.19.0 / mathlib v4.19.0, lean -j1 -s8192
+Each entry records SHA-256 of source, object, log, in that order.
+
+A403329
+c2c9c570a636957a2119e210bf4b4a393942bbd0a55de7f6860289012f18d8ca 9ed4be619faacce5be478b62bef46c5180ee19e7f0c735a6a8311a0eab152bd9 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteCore
+3cbaa080a1db5e5fd6e7e8a82e5959b86996f671f01da5c86ea3c002c37f0e28 d7482cf11bb998ddcb68c7f7a2ee34c2733a0fcbffd8c992e73f9f4b41e3bda7 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteArithmetic
+d85b4bd1b308180db44fe0fe83b253ba9e22e806167d7b553d2748ccb3df0d5a 48fc5e0ee8ed25c1a16127b935a82c8377e103e71a9ab5f5d674d8604e87e69e e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteCenter
+3db086a689d8ec1e21d50eba134481226abcc052d915e3afb3d87b2a5c77f352 c0c0b0326f69a1a5c91840c414cac9a04f6400f3590aa242aef14e9ce1648ddf e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteLocal
+7ebe86ac94e1d5890473ceac215b708c7c0350c0faa6f38c1d52d591cc9e250a a8b816a950c5cbc5839f53f04ed21cf456676f31e1fdf0bd956cd9dad8dc74af e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteGrowth
+7a40f3916962249eea0e42193f2fb9ed65ecd052dd5a0246edb588057e9e856c 997c954fdf6b72fbb5412491349dfc67c467d49faa74dcabb24e0d31d555b4de e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteDensityBound
+696a8fb7eef694f17bac4f5672abb3fee8a721f10da4c8b02415f109d45ec202 7d844d88bcae4d8cacbe85cfb316c72209b07958cce50ea80c8a9b3a00ee3be0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteDensityWindow
+945a44d7f676bce2f086852e49c37e927e1c12b826fc65d8800ef5c71502a41e 41bda6e4c99aba0c7c7b2a05a1b9c33d94b9485d3448b5f5b1dc5bfcc996faf8 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteDensityFubini
+b38cbd8db834d4124cd7c7d008890a796161d1688096ba02e471e4b8398d99ce 42907575d2ac5a690adb7c9a7d95867ae0231baa78f7b3928bbf0e8ff0babd7f e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteDensityMoments
+4554ad0e1d329df606992caf5172291640552f72139a9f14597340985193c073 792fc45cdbb0b5574255bebe45d5f718947d5dcb55ea79da713986fa82524b95 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteDensityLaw
+5e47f2ecaa254bb8085f380db50d8c196cc09cb13216bab35254fe98ba7b24b7 d6c84bb37ae884f02feee0dd80ff8cb3d65f73c603a22a76df81598b0aeae6ce e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteDensity
+47e214ffa48204d897a99c2357e320a30d404e9c49ba966512ab618c2304b068 c9b0f3bc8fba3bd1d141c91fac831b05d50f080992822f53d5ac36037e3ef35b 477f333e0b21a75e3964a64c30c7a5ed1807d0e3323e276b649fc4e4fb896ed2
+'A403329Cofinite.Density.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.coeff_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.coeff_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.comparison_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.comparison_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.comparison_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.comparison_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.comparison_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.comparison_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.comparison_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.comparison_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_growth_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralPerm
+8f7173a579cc97d2532846a2403f7e4e23da4647c16e68fdea681f2058320020 e175f4356bae7bada9c57cceb9da26f65478ca773417c40985ab4c2a94adb24e ebd5cdae84e950df5fac1b4dcf3c03397d6280d56cf250d6e6491f191407dbd0
+'A403329Cofinite.rowEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.probZ_shuffle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.lattice_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralSeparation
+1ab163c1543c1ded9832745843926b1ff00182d17e9af545acd4b91d4b74eeca ca75d8f38090b28e5c0fc2ec6e58d5eaa67c0a15bda9bdb47fd415d4f7d55625 ecf2f3fe39406e354d1ad9bdfabcd91b94d0b7f946fdeb39fdb26a2adcaa01e0
+'A403329Cofinite.primitive_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralOrthogonal
+37ea8c34502b3903a0fb8681b65678b1325b53ff64356a8f5f535b18a2546cdf 92f27450a87f74f5da7d5366c892a43340d48a8097b12b51f3a0af450fa5c159 343c351e25a4f3f7b477ddad66033648c95263d9274a77a606ed1015e3077589
+'A403329Cofinite.lattice_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralFourier
+dca2840f4f96a558ee0a057eca9f4d45f8259f1b146135e99d5d473702ca93ef 1193b7bd97b9bd2d928c1e9b6f99fc9d74af1dbcebefa3bf7fe259e012ad9a13 5a14dc5b961f627b68928c4b06a40b1f1f53d00f96f82456043c4e43940a331d
+'A403329Cofinite.phi_sin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.lattice_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralPair
+710bba02d0b30df405b6e8e8bd4379169e6550d1baa2c9d8aa57578e596a2350 6e78338273972f72b259968797df3f668560ad8e9f2ac962a8b1faafd6886c70 a6a70d95e95da2d8de5e1aaa55ac041544fb78ec9521114be0b5b6e4e68ba6cb
+'A403329Cofinite.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.pair_sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.pair_exp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralCluster
+5154df6fdf5d5845d67bbe1fe84f27a2379ad7740f96754af01e54df7325c6ac d8600db1d97e7f1d49f008385efef37af56cfc7d0c9f2c974e5f01ebd99f2c21 53fb49a35266f5fef5c73b492811f1594b5016ae885026516c06dc9969f673a6
+'A403329Cofinite.cluster_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.cluster_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralNear
+9ba21f1ec67130136492ed6e1e6fb311c08a4313af71d2233c2ac822e9199e04 edb02432a8d8a62d6ef30efb5281be89ee907aca0ec2c59fe915facfe294f566 48d6fb34e0966e271ccd60d5aed17c3e21d637906476abb65a9388db52b20d7d
+'A403329Cofinite.near_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapPhase
+c616aa7798466b5ddb8b363c141b5b7bdaae4819badd30ff5d9fcdfae8715b6b 3df3e5c71e93a83672893fd140d81d474da9b569c4ee6ede73d29e303ba31b86 3a991fd05968ce316eeeae6311433222cd7c4d8c1c9dc4eccbe3b2c856f5ffb5
+'A403329Cofinite.turn_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.carrier_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapAverage
+be91963cf0e93a8523c2c89aea1ab7b2b9a2d2d08c399fcc3227e5eef211469b b4b31c06c77518527575b1f0c6cfa87b6dee619692eb0063e3e63816733cfba1 215b981e1b7256c553866165bdabb233f56428ce8052d27c32a208d62c5ece02
+'A403329Cofinite.signal_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.signal_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.transfer_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapShift
+a634333feefcbc98fea3d0176965e9213bdffb8e1cc6158f4835571170170ca6 c1567fc5ad4eee037aae64c579b2d8f2100b8f98390f09e8325af10ba1fad5ed 6351db14edeba397a77a4cfd81c97b7edd8d14217a1573d714d7f75e9a524065
+'A403329Cofinite.strong_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.pool_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapDamping
+01b4990d6c2b5adb8ea46e1eb26d7a90c2b01c1430c857debfe7126f784cca6f 6fb08d804e545ca5c47703af8db573b1ec737dd2d61e57d88404da2e7228c7e2 de8f899404b7b3b079618b18e3f38b678bd01bbe203d1fa256b7d4e220ff4c1a
+'A403329Cofinite.pair_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.damp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapMatch
+81baf2b913c89b06d533caeb162183cac6b32fc42e853fa284faa3a080f6954f 0965497e011b8e3fdbcc30f5917b00b79992c8345459e1bd1d977f1e50639e84 f4c9081450c8548a9dec9f40899f5f6f09cdf8526c1943c11abb02397e7b8c7b
+'A403329Cofinite.damp_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.damp_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapPair
+3690dd68ebc76ab92e4e34e5ec38e9de6aeabd8b0d016570b99b61f715083b6b ba7b54c9e1e0644328b9d4aa68aad9bfc335809eb0b267a6c642f08e016effa5 dc8ff5ed8a3a8cf1a7f32161299827b6dcd71d6729bde93b231985d7a2756a6c
+'A403329Cofinite.phi_of_damps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_pair_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.arcSum_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_pair_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapGeometric
+1767133fd447b7c73da8ba021b375cbbe7c404ecbaf46e62701ff4d77dc93c98 b4df81b6034a6a2a3c69171160e15cc58c8f22ffc2ac3e4f5c22df0a0a2440f4 c0c7416b5194f6879416fc584bb84590f5592f7f3b176bae671277702ec2dd92
+'A403329Cofinite.turn_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.residual_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapCross
+05ce32100a0827e45085fa7e6250265860ee4ab410624a1a30aa0b22771004bb 1802ee1aea78416b0a8a5f3a67bb44189814b290b3e716fcf7ce77ddebe767c8 1b7d9a4912b2c7ad3668506102fdd5df6b2aeee27e1a9459df9d3e3a0a0531d2
+'A403329Cofinite.cross_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.cross_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapBlock
+0798ab3c110709a55e342e158f9adf29a5f9bf3f9a2cce2fb7951d6489ca8966 623d500c92e043e8b07032d2c1a2f9f1e1d7d1ecdbdea66aaf9d8f9515812b94 e4c1b32afc38d396609ca3fae159c64d8324d6b8411826d2f42470556f4fdff0
+'A403329Cofinite.block_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.damp_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapGroup
+b340a6891e69e61c11deab6c38c2af42b942a03a70faf2b98e23e1140022622c 8413028a9ba536a55cb87c71c40fc31dbc98c90461e63511eb45f2cc96a39b31 780eceb5604f362515d6d4adca9a5433457280fe6dadb85a09c7c94d3caf506d
+'A403329Cofinite.damp_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapArc
+4425b2e0e9498f04801ad4088721064480a97353df452063a1dd884250161dc8 6278f511946e50085090ddac01498b83839796695751a7586e6da65a8e6146ed 1e21eb1df7891532e88680f737676d601e77652a5db2259b07ed2e82cccdb65e
+'A403329Cofinite.phi_concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_formula12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.crowded_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwapSplit
+f680b681cd16c9727f4fd2a9f5df726acd9e0b991e2a2f38c07978dd5d2dfa40 f899f8c1d18b545240dc3226accc25f9ac4535b45c6f9e8f35574540e2f52927 9d3ff644b050e4e9e60ab2d1062c5b22dd74d97e84489b0bdc7199c66d425697
+'A403329Cofinite.dispersed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_dispersed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.nearEstimates_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralLayer
+662fdf9778e94513eed2e6af483ff6733026382be670cbd4cbc4c61c11f8c0bf 6a73953928e91e729d164c33bb263e4b41b85b00105ff091a83ae69a9380e611 47e60a08bd6362bf6f48d9eb619367ac0be80b229afd47c0dbbcdb21ac447eaa
+'A403329Cofinite.layer_interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralVariance
+a0a2ddfb708a978ebf7c97a2a2810fc255172cd764688392e9898e3bfa7dadfa f9356223053754087352c339ec6655eba27d8fca9621eac3bf02acc97708e3e8 c1ad9d0e6067b3c94af3126cafbb65ec9f964b90fa724dc1107f9f4de17b7fe7
+'A403329Cofinite.shuffle_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralRank
+539bbc567266fbab7f98aafd919b19b1fbe5263860f4f600585a8c90d6c6c625 3a1629a7bfdb1b8e5625fc35dec70de06128555e09c9fae80b8b4ae38123b4f2 5d08abafbceb808b2b6a388ecd4921ddd736fbbcbd5f2feaf9ab3ab65b3ea45e
+'A403329Cofinite.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.rank_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralCube
+46515edd8f8910f891de492b0ffe1c7692b60c60f59baab32dda09e8c3943581 779df2c7a7600da966620f34638cc9f0efea3a27738c4e74e83580dc624d94a7 9f6274b52ebf20c475db5c057889fdfc5149e22f4ade9c609223e62263b0aab9
+'A403329Cofinite.cube_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.integral_rankCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralCoupling
+c717126389647cd91cbccfdac5cbad05d19fff514a0a15eef67afce7ed7b5ebc 71ef2950787bd572e4f55e8da9d4e4227b0a53ed78b8c8a1f17529cae9ec8bcc e0ef190e63d11d1d1c7aef42753a28d61c64440102abefa934d7a8336b99d58f
+'A403329Cofinite.orbit_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.orbit_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.interval_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralInterval
+420c4d8392cf30011e75dcdcd72a29820271a309de5b383297382bc861bd759d 99d068e55ac7bd671a400c742cb66e538eb44be44ab8b2c4a42250c9d8199450 b843c7588e7835c11c4db84c04c0ea37eba30b2fbc6a49babe17c62be1c9b6b8
+'A403329Cofinite.radius_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralLattice
+58658990a77e44b46bcbea9b82b639fcf3d372f2ed0c6412120a840fff468291 2fb30ea1bfdf139e8ab3c0179c349cdd6af8f98879ad1ff5c5dfd99fb43f6be5 24676675e508cd7b2df85ad0e55268eeac45f6dc5155814138206534e8ebf3aa
+'A403329Cofinite.window_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.window_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.good_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralOscillation
+d1a7374b6ec812d49602aba4792f7b4aa05552cfa7bbe4935fa9e2598a5431de 1e2cf6d945fe29f782431c92b5a4ae08e0f93399acf7008babe4f75eb7933fc8 1abe36234010555144cde0d35493756a912518d7a842f7d4c8d7b0241c37e91b
+'A403329Cofinite.wave_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.split_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralRegions
+b2ddc612d3ffef9daf3c5a7ae5c3c5877cb4aa49019ad15c833334130becf3de 85bfa1afc5a0dfda17634087d35100f154730160d8aa7c2e99d2d4f9d7e1b029 4134e5a56866408a82afefdfc27888003dfbc5616100e87e6706b761ffe99b79
+'A403329Cofinite.integrate_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.tail_of_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralFar
+f8fce9831f2214d74adc90a918fc30b46231c14576681e8d4c8edd2f018786a9 e87c738e6fff4ea6e6e02da591b441da458b0c603d6fc1ea1e7a18c0b91f510f a4acc19e94aaf167b96f7c55613ebd0b098b5a0586a786b31cba23a444a7faff
+'A403329Cofinite.far_of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralSize
+2ed7b344e82aecafed66e58579921d3cfed4e143e1381d38510ca1ff48d9364c e9afd37147686fae353a7106319ca8597e73fc00452cb18ea32cd5875929ece6 40ea151bd6c6c0f5326e56e94fd1047ea362d7d5435a0440273b1951b2b36fd0
+'A403329Cofinite.center_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.relative_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentralNearby
+d3b4c1e9a2bff24651def9e33291f91eca6af90167ebf763f2a55abf6b638801 8ea60446c68412d1a5470c49e119b7874fd62f572bc2cedc95df08455a03bc82 053d5ec3f4e0ee1953038171e9e941addf3f3c6d240900e227a5ba98a6712ff5
+Try this: ring_nf
+'A403329Cofinite.nearby_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.nearby_superpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteCentral
+9718a6dd836f351a2d93ef66357630d8630092dcc1827948eb3fd6470642a016 c49c95e7c42b7f4f9cabf4151b90f3e643c89ecf90f43816527a5febb2958fd6 403dea0899a1690b8dad8002d72a0b33fd787134629d283d8dd13ecf9b8bad16
+'A403329Cofinite.central_of_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_of_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.growth_of_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.central_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.count_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.cover_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.growth_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteSwap
+6497cee6fa7cdf9475255cd5b6bc6f210a049a78f56ee402e00610195a33b56d 86a340e51bf49393ae31a4d58d9ef8f2ae2748906796bc9df5081a0d3d0ed0f3 9c7dddca06dff1435117a8b7a7b61565e96777f0e68d0a4b21378792bda526d5
+'A403329Cofinite.near_envelope_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.outer_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.tail_of_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.central_of_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_of_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.growth_of_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteOutlierStep
+ddae8f8385b703710c3059f4ade9001668d0c846235c57024be869edf7c98eb5 f571c994d2020849ac47343f500890626aaeff24c9bbcbdafa5238ad4fd381a4 fe103e3c828587b67958f80dea4a361548dc21fb1d2d7c4c2ec12c23bcc69c2f
+'A403329Cofinite.labelMove_inverse' depends on axioms: [propext, Quot.sound]
+'A403329Cofinite.successor_val' depends on axioms: [propext, Quot.sound]
+'A403329Cofinite.step_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteOutlierPhase
+6e8642617261f84ae3e670fa345e9dfdce91662a506e2d8c3fcbe96fba75fad0 a4044d930badee57464ac63b41b4dfb78b2c19e7254b60bbd1a18fdac23669d8 7fbf84d5997ec3e583284036fb0b0a069aba9bfca879d2d51cc2c8c97a0aea3f
+'A403329Cofinite.chord_circle_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.advance_error_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.carrier_outlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteOutlierBound
+0f54b39b8c4a730a7f4f6c757667b29cd603694b43449cedeaa58a097a65a422 02d7a1b1f57bcd5c786d9e109e70c4b359da0a46b698258f746f96c20f923196 6f667414e13c534677c80ffae9bf0619e9edc9f7c0bbc06fb84f955d3572d3c3
+'A403329Cofinite.phi_carrier_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_outlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_formula17_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.outer_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_formula17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.primitive_formula17' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteOutlier
+8490353961fff254db71d4759f50945cb58c111ef4d9034ddfd75222d4892813 b08948db3261e58aa3304ca33d70930fcc47d4781cda9349237f3a462717fb4a 3b4dad4482dff9b777b583ab34ad2405d8996b6c260e8ca3c958da4f73aa9008
+'A403329Cofinite.outerCover_iff_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.reduced_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.NonconcentratedAt.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.outerCover_of_contributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.outerLayers_of_contributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.central_of_contributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_of_contributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.growth_of_contributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteDispersedCover
+81f6bf62ee06ee9e40b2f6516a4f4cc644d67426e37c8f878e35db3b97fe2a24 4583ee5aae0eaef9d81eee120cf32e1da0c3614c4910ee11cab456fd0ecd45c2 f4d39cb99481efa53a19908e94381727aaa902b10a60f768f49b285ee05e8ee4
+'A403329Cofinite.greedy_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.sparse_of_not_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteDispersedRow
+2ea9dd150c60237e54d0f94b47f9d29b23ebedf2f9af0b270e649dce3d40e477 ea736fcbfb8381cac3fe10dfc3540c79eb785004c7386091929d50a1bec993df e0ecbbb3c5ee31d1a997080ebf7b2dab84cb2a7a4a71eb708ecf0d1d02ca99d7
+'A403329Cofinite.turnKernel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.turnKernel_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.sparse_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteDispersedAverage
+176f50124c9f28e9ac4703ecae7759a0693925d0c32173e4aa8d3954dfcfa9e3 d0c273f5fd6a9cdaced042578a873b201f5a13ed43da3bf279b40614213c8198 bc085ca699b333b5228bf8cd5841a3b1daaf3f8d1374edf3731aac7bebe1f24f
+'A403329Cofinite.sum_perm_le_functions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.rowPhase_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.symPhase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.symPhase_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteDispersedGram
+2f46573af3dcf2825f44c57c1e9b8cabe6d246ee3cdc0e2f613cb27cb2ce728b e2c8aeafa84c576db9f45d7d0728f1f2007a0034fd8c1c590d24ada922a1d349 4f647a872e3baad0f2b913bb1f58eee8eafa86c291a9ee512c3228657354a63e
+'A403329Cofinite.rowPhase_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.symPhase_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteDispersedEnergy
+6350b589c37bb8e85e04c26f04abb811189ad3425eecba8cf55628d6520c9767 06cef7ef0a647693adeb3211ec64c4769cdde077086f3522463e4678e8ba3bcb b436d4a7270cb168d0410fdd7577418f865cc86b7df67447300511d6ff384324
+'A403329Cofinite.sum_perm_prod_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.sum_subtype_perm_prod_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.symPhase_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteDispersedFactorial
+9973caf218faf54bd23c4259b7e3a4e6bcdb479209d0d82101068105ad7bf18e 7a4c47f91b0069669f064f84430bb3e8eea01e65d2d567306f3529ceeee0d102 e7c5df15397375391913ceeefde07a303bc8f29953555156bdc42a43898252d7
+'A403329Cofinite.pow_le_three_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.residual_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.cancel_sym_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteDispersedBound
+dd1e85b9f6373a52ef9b9296d32fcb5812fb31c1479f8284595e7164a6f1d4e6 8bcd01caa1645d38b300b6e3faf204cea65c82ff3fb6155599f66d9ce4349cc2 4c741ead5566039abae70dc31facb77e065063704ac3a14aa19788f8598b5d86
+'A403329Cofinite.phi_carrier_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_sparse_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_not_covers_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.dispersed_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteDispersed
+a15cc906de4a2c4cd04e3687840bae22ce0b0cbb1f29b5b2263a6750a4faf813 454a144bfe2877f13be643acb604bb7970afbdb035690e9e84f7707646d6121d 925f67e3820575c1f6b12b9558febab9b427acb13ac3534c96e5aa36b1b2ee23
+'A403329Cofinite.dispersedTau_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.dispersedJ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_formula13_of_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.phi_formula13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.formula13_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.covers_one_div_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.formula13_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerSample
+9c724d7e6ccda5a6f7ded6a353dc7143bc2bed341b4723a76ed9eb9ee8c8ae05 4e25f1200ac137b6c2f8d15075c2715723255171db0ed0dcbd70a1a863391627 5d1b2d3bd9928dddeff745ce477cd6adb7fdd002cfa8e12a332b9d30d3e02281
+'A403329Cofinite.sparse_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.preceding_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.padded_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerDigit
+9f06dfd3905daa5063a12d12c6dd95db9c7a0d421fbc2ea8080e3891d71d02dc 5bc5fc8f4929ae0d33e1f13a510fa291dc2edd081df548f45a2db51f7cf7d342 d3868db51e322f50d33a05a9cd28a59ede960356bff4ac6e3cc737480ee692e9
+'A403329Cofinite.same_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.arcDigit_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.arcDigit_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerCount
+1d89a372a51746a05a44c5204b4036cb093e16c8b7db115ddeb37e6e2146a715 15951234ff9a6b89e45a784a790e2cdd3be7766876a32ce2e6211589a2f56755 c8b2503dd57b682a8218e95a294ea65696dbd56276d6766e7d2c5c9d73aebbba
+'A403329Cofinite.sample_stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.sample_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.layerCode_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerSpread
+524001df5d4c815b91c0500a577b7d3671aa4903fc199e36153e647c8c8b3859 724afae70bff10491a101e7106a7abfb15d77e973dba2ed1753c56ad0607b45e eb29556eb14ad7f7ebb9d596ca9f68d7fa845d8f4d3ce460647c6c7b8587cf45
+'A403329Cofinite.weight_stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.sampled_half_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.cluster_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerCode
+d300dede7b7a2bacb6f1a7651a8f2d500cb4944c4b17cf0e874129e3372017e7 398a024f98ab9acfdcafc67ca594e0b12eb23db345cee5df573d4baff6c25ec0 3768b4ca423c6d4a9ec67bd1d091f54892e9a83cb133e42bbdbc4263ef22556d
+'A403329Cofinite.arcRecord_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.arcRecord_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.layerFits_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.layerFits_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerCover
+271e29629a63deb603162558350be9fd2c1f3390022328fb434cc93160a5d652 8a605908176a51211f7ca4a0ff321c060023d831af922b24dbeb9fad9fb5d05a c50086ab96f193693e13981e6c34761f686da4c174aa4bc04e2a10bf48d9dd77
+'A403329Cofinite.finite_interval_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.scaled_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerMeasure
+6846a53cf9b29a62b50faf81248ee8596f60bf2df1637bd0830c95c4d13422f4 514abf965dd0973008b85007eca4ed99a1b565bf093c9c93c1c3e149a9aec243 2feff88505e0cfab6104674a767f2b0772f7a6c6fd889d55f29623e2680e85da
+'A403329Cofinite.layerConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.layer_measure_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.formula16' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayer
+343a0a6d8bca3f2d5ec41670e1ad1d09118ac09c11bbcaab5af025fc4710aaca f0b7dac03d78b38182da38c008459a535cc7421d40827c95f9730f92f0727c79 505f85499cc9f849d332ea8d386d0432753cc9ba5647e5b923d7931c39eb0b6a
+'A403329Cofinite.layer_threshold_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.crowded_misses_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.concentratedLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.concentratedAt_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.concentratedMeasures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.outerCover_of_nonconcentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.outerLayers_of_nonconcentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.central_of_nonconcentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_of_nonconcentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.growth_of_nonconcentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteNonconcentratedSample
+4f2f57ebd510cdca409e72d2f3ac99fb5e6d8cf8819a2648cf37c368109c65d2 3a46e5c74f66cd1fd02f80dd54f551dc9877c0ba2a1bb06d30b1fa6977be2b8b c8c02efc57941456434835e70a75051b6fb44d07aabad095451435e4cb47b09c
+'A403329Cofinite.MultiArc.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.MultiArc.tag_array' depends on axioms: [propext]
+'A403329Cofinite.MultiArc.record_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.MultiArc.record_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteNonconcentratedCode
+50c39c320f8837ab6953ffaf23bb549f6b09e79f03c1975d3b03f3e11ba65d81 aaa044f1886efcaa24cec1aac00ccfbfd8860fe851aa9cedb47668500dd28347 9216c95ff8d3734a0b347b75c436d3561c7da470faf7f98b88c2e179fee1b86b
+'A403329Cofinite.MultiArc.fits_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.MultiArc.fits_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.MultiArc.code_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteNonconcentratedCount
+821eede61d9f24a67347fa37786b1d23821ae7ea832cae7384ad6958b936790e 1920a0b682d7738ae759bf4aa664931968e0f5a4a4c8376e0bd6ccb5cdceb4ee 28e02dc957a4e5b3d096073afb2781791f3eb3cbadfdacb5746b7661b884e460
+'A403329Cofinite.MultiArc.large_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.MultiArc.exception_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.MultiArc.code_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.MultiArc.code_count_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteNonconcentratedMeasure
+bad39a7f9897547075b79ddebac9f9d2754e2137815269ef43f486bdb69c02d5 d4d1050d681e9d38a5cd95d516b019a02f88ed4b30810e697ae24f37f591e5f1 ad0db0974ae60762622bfb39bfe834842d6ce34b0ac1639f019cb91c3756fe4a
+'A403329Cofinite.multiArc_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.formula14_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.formula14' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteNonconcentratedIntegral
+8ad707466671a3e416b0bd03e30d10065dae4f8dc5e90e347231c326bbf228c5 491834dbf77c4bf337db49841bee91bae92cc3d820fea99f3d19b65b3c64314e fa867e506425a33df7f0238723b63310f5d47eaf73b1bf96b6e9dbd2bd0c1a0b
+'A403329Cofinite.majorant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.scale_ratio_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.scale_geometric_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.majorant_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteNonconcentratedPeriod
+72577c93e1ab5ec940f6eb524908c1446b09da074dcede65abb975f199a94283 06717eb79e3247bd8669dfb531dfeca780a943000be76a9d902afa01c8d80494 6158266a8679aaf69a11388e11142978b06af47f58db00d9017d026d75a7708c
+'A403329Cofinite.arcDist_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.crowded_pairs_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.crowded_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.nonconcentrated_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteNonconcentratedBound
+10b76d20a4b8fd9e774261d18e4424d1e55bb0883ff28786d4a550134eb6455c a38499074c73d818efdc35cab1e42cb42b974327ba69bf4084d775d2c9861eb6 5b5e28b33cf6f403ba48c341c91c0a579ea23b8f993c27b5b63cceacba3e2e77
+'A403329Cofinite.formula15_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.NonconcentratedControl.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.formula15' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteNonconcentratedLimit
+0abb52d415b196589f67f3c3b96bdbfb8097105ba66f1afb5f13d2bb0fd15569 cbea732c3d14b37f3a6d16bcb6e653e404b2326a26dbf6b013f0999c8caa22e2 d9b6cf3147f6bb2cfbd61f6d7c8be3c591749b98d80dfa0d708c4d1e5c6da5e0
+'A403329Cofinite.nonconcentratedBound_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.formula15_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.outer_subset_signedPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.nonconcentratedAt_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.nonconcentratedContribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteWords
+d4d5cdbf9be6ba7ca17b639315188da0524bbf83955649eccff1d14f5439384b 17d05f9265150360897b94231fb42f4ad0f1230a2cb3177c99ed05d5ae8b8851 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteLift
+b07ec68e07fd62168cb16aa83c0b6853d08c736b5872419743cd6dfa3fd9dae7 c053c7201373b8276ed8ec9855575d15a6f86f81697e997f7bca13179df76f54 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteLink
+366d7de384ac589ba7d4e46ec297662db60b5191b63927bc7ceb1f683ede23cf aace061474bea410aa928a8a843abdb5a8cc84b73f6396c01e381b9eb92ba55b e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteTable
+0adf2c8fb522dee21122dda374515e5136ca9ad926583baec8fda7a1b22776fc f8696834d4670295a2c446d4692f22431ce68717b9c28e330bf87dc6a81b7783 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteBits
+226c696d4decd70aa3e72220772ecf447af96c1a8649305f37d232d83ad72b05 100433c4a0aef4c06d74592f88c3e257fa21a5a5f3dc76f9dbd5b78f907f890d e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteSeed
+51898c8d5056e067901a23e2e3c9510316645db8dd0eb03d1b5ec9e62125b0a1 9ad8e8db8e57ea1afddb36eb6bb8cd2641bd730c35ed0d3a42777e0bc96678a3 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteClosed
+15c72c5c361cbb0af3d5761c24b43ceefe00a9a4ca1cefebdd12c60511ee7c8d ec14f7e4148cdcae3896cddb3e5f7d74b4381228dde732afd2bf9f8ea42e9722 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteC
+7c6e009c807f12a33bd85b8a97dc292f91e1a5abc819f3ae7955dbc5c2f8958a 9db15529fd8aef00d5a13feaf4e5c670f1be75d661ca1a4549926c1ebbc75b99 a119fe7dc1266b1b17efe7f6acc2db2607f88b6371f4f11d3a61626b67250979
+'A403329Cofinite.window29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteBlocks
+44823ae11981baadea4979647a8895dd45ff8c773266299e4ce3fc72863148b1 77c83f559440356e3435a218117fbd6e74069483c22d7f753634af1a34768a88 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteJumps
+0ebdb605ebff1f43ba6b494c91605b02998864576028c66606484adf85328c3c a72fbf2056b413ae8ee43789cf6e3823bbd52b668fdf1baccec2f7ed2d33acf3 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteSpectra
+d362e5bd1b0fbf80195d1ebd834f31cfdd75c0713adf903fdffec9f76a68e48c 3d3c4d32a4e3533ab324297986583af97209bd2ee950ddd61a6231166482d513 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteD
+968178c3e59347be02679b272784c8c1222d43b1017a9b7b5b20f39119ae1f51 5e0abe8ad5a977b560b020a932fdbfe5469f787a7581403cfe30a530bd1f1f3b 5c79c100be539e729aeade408e9b1329a3f5617c6a0fef07e538719c461f6839
+'A403329Cofinite.theoremD' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofinitePeak
+0dddfbe91c8a3d6d6eb09be6823667ba6733ca9f50ec335919b7ca3daa8f3479 6e2419902c8d08505e340620eb2cce383d4c6e9fa0760b74cbc9b6c3d0aabf9e e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+
+A403329CofiniteAudit
+0125df7e257483a2101dd0eac70c43b6255aa66f062a681da1a169f14365015b 72fc84ad4fdc6b7b347d8712b86bb40097e7b29b8eac0392a172b7728963bfd5 705ed82f13cb2f54baa965dcf1f21c9b844229871a5bafc3514ff70d5a5c5d7c
+'A403329Cofinite.reverse_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.primitive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.finite_iff_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.sufficient_from_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.window29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.D_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.peak_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremB_of_27a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.W_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.matrix_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.matrix_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329Cofinite
+2cad89b725384d27aaf3fb99a149c78189b8878aaaa2c38c7c417720c3d9cdd7 49ef727020dd6bb67bf769a89ac65cc647878c4c72018116a86b00c7e15ff0e0 1af5990aa5802253c4679ed0747078d64510d04c78ba5e5a9cea5be5c1566e03
+'A403329Cofinite.mainA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.repeated_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteNonconcentrated
+f6510ad8507a52edb1ac7ab3e02854228a07780536ae8ba073b8a56004888762 a08c12f216f28dce2f65085e205f4b0f34e38fcdeb09c9a4c5294c152375e87c d27610272784b11b2651e2d2cff80104400577780705972daecbfd7c71e9dfcd
+'A403329Cofinite.outerCover_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.outerLayers_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.tailBudget_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.central_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.count_and_cover_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.growth_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.theoremA_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerSharpPhase
+fe7eb1085a8ba593729b5d69e4e9d8cd5c715a3bc62571e2d6f6f99923db2f77 3aab4402cdb2d4c4454ca17e559fa5cc9c93101ac8ec60ca77032556da693a8c 50232939b39643d20f6eb3a2b6b99cb0b2c440120d665206a8fd88b680987c9c
+'A403329Cofinite.SharpLayer.arc_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.arc_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.bin_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.unwrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.phase_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerSharpZero
+d64123bf702e6e569677922efbfc7854b95efeabcd57a6ef91103178836a47ab d9034aa9a62018a0827909198ee32464c8065b8c1d90af358b6e5b47924e0641 f46307984a4f27d77094274726601a2d27714700cfa36486e87e5780babc7d37
+'A403329Cofinite.SharpLayer.zero_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.zero_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerSharpPair
+d63cd720afa40871cd1f6e4c262e782bab5a44afbbfc42474db3037a7a52f0c5 1ef1b8e2dc9ecef52c8820b9373718cba69cb8c388d911704cc86c0c27871e7b 5fa394a69eb84288c95eaaa0b3df774010963a96435b6223cb0635a6dea81738
+'A403329Cofinite.SharpLayer.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.gap_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.pair_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerSharpSpan
+62ad5e6c50d6ddd27f7fc25e7786f389351d2298c75d9c1246c42978d49abc82 4087c89b090b456c6d49bace8cb3111a2d3840531a3b32905583db5484455486 ea58844f867bb2e3d1ddeee42a6aeb6519a3cf0ec5df8ef3f7b382fa091ee452
+'A403329Cofinite.SharpLayer.span_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.common_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.fits_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerSharpMeasure
+c89eac5c39f298d56c54d986bcab7ac2acacc1870274f293f311d94aaa8931d5 a3641baef6f7f061d7aa56c58202a4dd1c62281fa79e1fe28ce528821ab8179f 82095279d3283ce092d2642a91817f9031d8402e2ae84ac87e81c67e37232181
+'A403329Cofinite.SharpLayer.long_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerSharpPower
+e6d28c42ad37f98866dd444390bdf3eb574eb20d4029dded116ad796f2f1305a c447bf7f56c0584953cdaacf77373079794e4aacd62758e2c6870e1c464e3c9a 42406b480b53b326ba7586522e188751d21f0b5faadf242abfb0913d42a84225
+'A403329Cofinite.SharpLayer.short_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.SharpLayer.long_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329CofiniteLayerSharp
+9c4c9ec272a983ad7877329a6071fa4fb60894a6ba0f2b1a5f7125f628125288 51fd1d4193ec351150183834a1c86eba154ced7a3842e1a0a7dbbeecb68e41ad 72fc319ea5bafafa36092da1f6f94aa4e2dd5777ba306767a6a2906acde28636
+'A403329Cofinite.formula16_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.formula16_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.formula16_manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+A403329TheoremA
+fef851884113c53f8312bc3d4ce814e24b2546201d685e2d8dee6f76f15cb24a b25277eeaa310ee2593b529d82dcdf1a8f546e5c8372dc58d3ca01ea5c817e5a 7edbc5e87c39d2cac8d1df3a01e60ac4228d3aebbaa19dd07dc856f13a8c3f91
+A403329Cofinite.phi_formula13 {w : Weight} {n J : ℕ} {u W γ R : ℝ} (hR : 2 ≤ R) (hγ : 0 < γ) (hJ : dispersedJ R γ ≤ J)
+  (hW : 1 / dispersedTau R γ ≤ W) (hn : 2 ≤ n) (hc : ¬Covers (angles w n u) J W γ) :
+  |phi w n (u * scale w n)| * (2 * R) ^ n ≤ 1
+A403329Cofinite.formula14 {w : Weight} {R g : ℕ} {a W : ℝ} (hw : StrictMono w) (hr : Ratio w R) (ha : 0 < a)
+  (hg : 4 ≤ g) (hg' : 8 * ↑R ≤ Real.exp (a / 8) ^ g) (J : ℕ) (hW : 1 ≤ W) :
+  ∃ N,
+    ∀ n ≥ N,
+      MeasureTheory.volume {u | |u| ≤ 1 / 2 ∧ Covers (angles w n u) J W (1 / ↑g)} ≤
+        ENNReal.ofReal (Real.exp (a * ↑n / 2) / B w n)
+A403329Cofinite.formula15 {w : Weight} {R h : ℕ} (hw : StrictMono w) (hr : Ratio w R) (hh : 0 < h) :
+  ∃ W₀ ≥ 64 * ↑h,
+    ∀ W ≥ W₀,
+      ∃ N,
+        ∀ n ≥ N,
+          ∫ (z : ℝ) in nonconcentratedSet w n h W, |phi w n z| ≤
+            ↑n * √↑n * Real.exp (-(decay h * ↑n / 2)) + b w 1 * (↑n * √↑n) / 2 ^ n
+A403329Cofinite.formula16_manuscript {w : Weight} {n m R : ℕ} {W : ℝ} (hw : StrictMono w) (hr : Ratio w R) (hW : 1 ≤ W)
+  (hn : R ^ 2 ≤ n) (hn' : (16 * W) ^ 2 ≤ ↑n) (hm : 2 * m + 2 ≤ n) :
+  MeasureTheory.volume {u | |u| ≤ 1 / 2 ∧ ∃ ξ, misses (angles w n u) ξ (W / ↑n) ≤ m} ≤
+    ENNReal.ofReal (100 * b w 1 * W * ((4 * ↑R ^ 2) ^ 128) ^ m / (↑n * B w n))
+A403329Cofinite.formula16_strong {w : Weight} {n m R : ℕ} {K W : ℝ} (hw : StrictMono w) (hr : Ratio w R)
+  (hK : ↑R ^ 25 ≤ K) (hW : 1 ≤ W) (hn : R ^ 2 ≤ n) (hn' : (16 * W) ^ 2 ≤ ↑n) (hm : 2 * m + 2 ≤ n) :
+  MeasureTheory.volume {u | |u| ≤ 1 / 2 ∧ ∃ ξ, misses (angles w n u) ξ (W / ↑n) ≤ m} ≤
+    ENNReal.ofReal (64 * b w 1 * (W / ↑n) * K ^ m / B w n)
+A403329Cofinite.primitive_formula17 {w : Weight} {R : ℕ} (hw : StrictMono w) (hr : Ratio w R) (hp : Primitive w) :
+  ∃ η,
+    0 < η ∧
+      ∃ N ≥ 2,
+        ∀ n ≥ N,
+          ∀ z ∈ outer w n,
+            ∀ (W : ℝ),
+              0 ≤ W →
+                ∀ (ξ : ℝ), ↑n * |phi w n z| ≤ 32 * (1 + W) / η * (↑(misses (angles w n (z / scale w n)) ξ (W / ↑n)) + 1)
+A403329Cofinite.count_and_cover_of_primitive {w : Weight} {R : ℕ} (hw : StrictMono w) (hr : Ratio w R)
+  (hp : Primitive w) : ∃ N ≥ 2, CountBound w R N ∧ ∀ (d : ℕ), threshold w R N ≤ d → Present w ↑d
+A403329Cofinite.theoremA_bounded {w : Weight} (hw : StrictMono w) (hb : BoundedRatios w) :
+  (Cofinite w ↔ Primitive w) ∧ (Primitive w → Superpoly w)
+'A403329Cofinite.score_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A403329Cofinite.score_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS 97 modules, 258 axiom reports

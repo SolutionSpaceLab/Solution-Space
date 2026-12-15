@@ -92,6 +92,12 @@ Exactly **460,276** differences have stable multiplicity zero. The largest, **14
 
 The paper relates the suffix statistic to [Bunel Horriere’s loss polynomial](https://doi.org/10.5281/zenodo.25155059) and credits [AlyciaBHZ’s inversion-rank counting method](https://github.com/the-omega-institute/trureturing-research/issues/24). Section 1 cites earlier proofs of the minimum.
 
+### Weighted permutation scores
+
+The [follow-up preprint](A403329/WeightedPermutationScores/WeightedPermutationScores.pdf) gives a criterion for general strictly increasing integer weights. Suppose that after subtracting the first weight, the ratios of consecutive positive weights are bounded above. The permutation scores then attain every sufficiently large integer exactly when the successive weight differences have gcd one. In this case, for each fixed polynomial, the representation count exceeds its value at every sufficiently large target once the length is large enough for that target.
+
+The [LaTeX source](A403329/WeightedPermutationScores/WeightedPermutationScores.tex) and [Lean statements](A403329/WeightedPermutationScores/lean/A403329TheoremA.lean) accompany the paper. The 97 modules have a [separate verification procedure](A403329/WeightedPermutationScores/README.md#reproduction).
+
 ## Reproduce the proofs
 
 Install [elan](https://github.com/leanprover/elan) and Git. Run the following in this directory. The first two commands obtain the dependencies and their build cache.
