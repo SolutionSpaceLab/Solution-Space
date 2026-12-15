@@ -1,6 +1,6 @@
 name = "OeisProofs"
 version = "1.0.0"
-defaultTargets = ["A202674", "A403164", "A402918", "A331474"]
+defaultTargets = ["A202674", "A403164", "A402918", "A331474", "A403325"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,6 @@ name = "A402918"
 
 [[lean_lib]]
 name = "A331474"
+
+[[lean_lib]]
+name = "A403325"

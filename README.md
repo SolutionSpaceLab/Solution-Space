@@ -1,4 +1,4 @@
-# Lean 4 proofs for OEIS A202674, A403164, A402918 and A331474
+# Lean 4 proofs for OEIS A202674, A403164, A402918, A331474 and A403325
 
 Hudi He · December 2026
 
@@ -43,6 +43,20 @@ $$
 - `A331474.recurrence` gives an order-eight recurrence. `A331474.generating_function` proves the displayed identity in the ring of formal power series over the rationals.
 - `A331474.minimal_recurrence` proves that every homogeneous linear recurrence with constant rational coefficients has order at least eight, even if it only holds from some index onward.
 
+## A403325 · Maximum determinants and unique maximizers
+
+For an upper Hessenberg–Toeplitz matrix of order $n$, assign the numbers $1,\ldots,n+1$ once each to the subdiagonal and the entries of the first row. [Stefano Spezia's A403325](https://oeis.org/history/view?seq=A403325&v=25) asks for the maximum signed determinant. Fatih Sik recorded the maximizing pattern for $11\le n\le16$. [Devin Liu](https://doi.org/10.5281/zenodo.25125745) conjectured the following formula for every $n\ge11$.
+
+$$
+a(n)=(n+1)^n [z^n]\frac{(1-z)^2(1+z)}{1-\left(2-\frac{1}{n+1}\right)z+z^3}.
+$$
+
+The proof establishes the formula and uniqueness. The subdiagonal must be $n+1$ and the first row must alternate between the largest and smallest unused entries, starting with $n,1,n-1,2,\ldots$. At $n=10$ exchanging the subdiagonal and main diagonal gives the unique maximizer.
+
+- [A403325.lean](A403325.lean) starts from the matrix determinant. `A403325.attained` establishes that the proposed row attains the formula. `A403325.unique_maximum` proves the upper bound and characterizes equality. `A403325.order_ten` handles the exceptional order.
+- The [Chinese proof](A403325.md) uses rational generating functions to compare the remaining candidates at large orders. The formal proof uses growth inequalities for the recurrences and verifies its own certificates.
+- [verify_a403325.py](verify_a403325.py) checks the interval and polynomial certificates from the written proof using exact arithmetic. [check_a403325.py](check_a403325.py) independently uses branch and bound and fraction-free elimination at orders 10 through 20.
+
 ## Reproduce the proofs
 
 Install [elan](https://github.com/leanprover/elan) and Git. Run the following in this directory. The first two commands obtain the dependencies and their build cache.
@@ -54,9 +68,10 @@ lake env lean -DwarningAsError=true A202674.lean
 lake env lean -DwarningAsError=true A403164.lean
 lake env lean -DwarningAsError=true A402918.lean
 lake env lean -DwarningAsError=true A331474.lean
+lake env lean -DwarningAsError=true A403325.lean
 ```
 
-Alternatively, copy any Lean file to an existing Mathlib v4.19.0 project and run its command there. The final axiom reports use only `propext`, `Classical.choice` and `Quot.sound`.
+Alternatively, copy any Lean file to an existing Mathlib v4.19.0 project and run its command there. The first four files and the A403325 theorems `coefficient_formula` and `attained` use only `propext`, `Classical.choice` and `Quot.sound`. The A403325 theorems `order_ten` and `unique_maximum` also use `Lean.ofReduceBool` through `native_decide`. Lean recomputes the certificates in the source file.
 
 ## Independent finite checks
 
@@ -67,6 +82,8 @@ python check_a202674.py 200
 python check_a403164.py --through 15
 python check_a402918.py --terms 600 --pointwise 46
 python check_a331474.py 128
+python verify_a403325.py
+python check_a403325.py
 ```
 
 The first script uses exact Sturm counts after a Cayley transform. The second enumerates all 123-avoiders, checks the split by the number of 3-cycles and cross-checks against exhaustive enumeration of all permutations through size nine. At size fifteen it gives 6435 + 6457 + 1172 = 14064.
@@ -77,4 +94,4 @@ The fourth script computes each Hankel determinant independently by fraction-fre
 
 ## Sources and AI assistance
 
-The definitions follow [A202674](https://oeis.org/A202674), [A403164](https://oeis.org/A403164), [A402918](https://oeis.org/A402918), [A331473](https://oeis.org/A331473) and [A331474](https://oeis.org/A331474), The OEIS Foundation Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Indexing and notation have been adapted for Lean. OpenAI GPT and Codex assisted in developing the arguments, writing the formal proofs and preparing the checks. Hudi He reviewed the proofs of A202674 and A403164. OpenAI Codex generated the arguments, Lean proofs and numerical checks for A402918 and A331474.
+The definitions follow [A202674](https://oeis.org/A202674), [A403164](https://oeis.org/A403164), [A402918](https://oeis.org/A402918), [A331473](https://oeis.org/A331473), [A331474](https://oeis.org/A331474) and [A403325](https://oeis.org/A403325), The OEIS Foundation Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Indexing and notation have been adapted for Lean. OpenAI GPT and Codex assisted in developing the arguments, writing the formal proofs and preparing the checks. Hudi He reviewed the proofs of A202674 and A403164. OpenAI Codex generated the arguments, Lean proofs and numerical checks for A402918, A331474 and A403325.
