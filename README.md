@@ -2,7 +2,7 @@
 
 Hudi He · December 2026
 
-Each Lean file starts from a finite definition and proves a statement for all sizes. The files are independent. They use Lean 4.19.0 and Mathlib v4.19.0.
+Each sequence has an independent development in Lean 4.19.0 with Mathlib v4.19.0. The six A403325 modules build on the same matrix definition.
 
 ## A202674 · Unit-circle zeros
 
@@ -57,6 +57,25 @@ The proof establishes the formula and uniqueness. The subdiagonal must be $n+1$ 
 - The [Chinese proof](A403325.md) uses rational generating functions to compare the remaining candidates at large orders. The formal proof uses growth inequalities for the recurrences and verifies its own certificates.
 - [verify_a403325.py](verify_a403325.py) checks the interval and polynomial certificates from the written proof using exact arithmetic. [check_a403325.py](check_a403325.py) independently uses branch and bound and fraction-free elimination at orders 10 through 20.
 
+### A403325 · The second value, stable ranks and asymptotics
+
+Write $M_n$ and $S_n$ for the largest and second-largest determinants. For every $n\ge 11$, exchanging the last and third-to-last entries of the maximizing first row gives the unique runner-up. The exact gap is
+
+$$
+M_n-S_n=(2n^2-4n-3)(n+1)^{n-3}.
+$$
+
+- [A403325Gap.lean](A403325Gap.lean) proves the runner-up formula and uniqueness (`unique_second`), the strict top five (`five_in_order`) and eventual stability of any fixed number of leading ranks (`stable_ranks`).
+- [A403325Classes.lean](A403325Classes.lean) groups competitors by the first parameter that differs from the maximum. `Classes.unique_class` and `Classes.class_order` identify and compare the class maxima. [A403325ClassCert.lean](A403325ClassCert.lean) supplies the finite certificates.
+- [A403325Asymptotics.lean](A403325Asymptotics.lean) gives explicit error bounds and the limit below, with $\varphi=(1+\sqrt 5)/2$. If $L_n$ counts consecutive ranks from the top without ties, `Rates.all_orders` bounds the lower limit of $\log L_n/(\sqrt n\log n)$ by $1/2$ from below. Along orders with $n+1$ prime, `Rates.prime_orders` gives the same lower bound with denominator $n\log n$.
+
+$$
+\lim_{n\to\infty}(n+1)\varphi^n\frac{M_n-S_n}{M_n}
+=2\sqrt5\,\exp(\varphi^2/\sqrt5).
+$$
+
+- [A403325Fixed.lean](A403325Fixed.lean) proves that the best determinant with fixed first deviation $r$, divided by $M_n$, tends to $\exp(-\varphi^{-(r+1)}/\sqrt5)$. Index zero denotes the subdiagonal, followed by the first row from left to right. The limiting fractions for $r=0$ and $r=1$ are about 75.85% and 84.30%.
+
 ## Reproduce the proofs
 
 Install [elan](https://github.com/leanprover/elan) and Git. Run the following in this directory. The first two commands obtain the dependencies and their build cache.
@@ -68,10 +87,10 @@ lake env lean -DwarningAsError=true A202674.lean
 lake env lean -DwarningAsError=true A403164.lean
 lake env lean -DwarningAsError=true A402918.lean
 lake env lean -DwarningAsError=true A331474.lean
-lake env lean -DwarningAsError=true A403325.lean
+lake build A403325
 ```
 
-Alternatively, copy any Lean file to an existing Mathlib v4.19.0 project and run its command there. The first four files and the A403325 theorems `coefficient_formula` and `attained` use only `propext`, `Classical.choice` and `Quot.sound`. The A403325 theorems `order_ten` and `unique_maximum` also use `Lean.ofReduceBool` through `native_decide`. Lean recomputes the certificates in the source file.
+The last command builds all six A403325 modules in dependency order. The first four sequences and the A403325 theorems `coefficient_formula`, `attained`, `Rates.relative_asymptotic` and `Rates.Fixed.retention` use only `propext`, `Classical.choice` and `Quot.sound`. The extremal classifications and the two bounds on tie-free ranks also use `Lean.ofReduceBool` through `native_decide`. Lean recomputes the finite certificates from the sources.
 
 ## Independent finite checks
 

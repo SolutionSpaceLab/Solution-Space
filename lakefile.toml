@@ -21,3 +21,7 @@ name = "A331474"
 
 [[lean_lib]]
 name = "A403325"
+roots = [
+  "A403325", "A403325Gap", "A403325ClassCert", "A403325Classes",
+  "A403325Asymptotics", "A403325Fixed"
+]
